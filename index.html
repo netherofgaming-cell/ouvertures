@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="3 865 variantes d'ouvertures d'échecs à découvrir, apprendre, réviser et jouer, même sans connexion.">
+<meta name="theme-color" content="#4d1424" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#26090f" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ouvertures">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<script>window.OUVERTURES_AUTONOME = true;</script>
+<style>
+.inst{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--bink);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.inst:hover{background:rgba(255,255,255,.08)}
+.inst-fond{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,6,10,.55)}
+.inst-fond[hidden]{display:none}
+.inst-boite{width:min(460px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:22px 22px 18px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.inst-boite h2{margin:0 0 10px;font:700 24px/1.15 Spectral,Georgia,serif}
+.inst-boite p,.inst-boite ol{margin:0 0 10px}
+.inst-boite ol{padding-left:1.3em}
+.inst-boite li+li{margin-top:6px}
+.inst-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px!important}
+.inst-b{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule2);background:none;color:var(--ink);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.inst-b.prim{border-color:var(--acc);background:var(--acc);color:var(--accink)}
+.inst-i{margin:8px 0 0!important;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.inst-i:empty{display:none}
+.inst-maj{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:12px;background:var(--band);color:var(--bink);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+</style>
+<title>Toutes les ouvertures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spectral:wght@500;700&display=swap">
+<style>
+/* VOICE everyday : une encyclopédie qu'on feuillette à côté de l'échiquier, des mots d'entraîneur simples, lus à voix haute si on veut
+   IDEA un grand livre d'ouvertures relié bordeaux, ouvert à la bonne page à côté de l'échiquier du club, avec la feuille de partie annotée
+   PICTURE l'échiquier en bois, grand, avec les flèches des suites connues et la pastille qui juge chaque coup joué (!!, !, ?!, ??)
+   COLOUR reliure bordeaux, cases érable et noyer, papier blanc (nuit : brun-rouge très sombre), cobalt = coup de la ligne, couleurs des jugements
+   TYPE Spectral (titres, coups) + Inter (interface)
+   LAYOUT accueil : premier coup puis ouvertures en tuiles, fil d'Ariane en haut ; Mes parties : trois grands chiffres puis lignes à barre victoires / nulles / défaites ; entraînement : échiquier à gauche, fiche et entraîneur à droite (téléphone : l'un sous l'autre) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0c);--ink:light-dark(#1f1316,#f4e9e5);--mut:light-dark(#6f5a5f,#bea8ab);--band:light-dark(#4d1424,#26090f);--bink:#f9ede9;--bmut:light-dark(#e8c9ce,#cfb1b5);--card:light-dark(#ffffff,#2b161b);--rule:light-dark(#eee2e4,#47292f);--rule2:light-dark(#d9c6ca,#5a3940);--chip:light-dark(#f7eff1,#331c22);--acc:light-dark(#2456d6,#7ea2ff);--accink:light-dark(#ffffff,#0b1430);--red:light-dark(#c4331a,#ff7d60);--grn:light-dark(#1d7a47,#5fd394);--sl:#ecd4a8;--sd:#86583a;--cadre:#2a0d14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bink);padding-top:calc(clamp(20px,3.5vw,48px) + env(safe-area-inset-top,0px))}
+main.band{padding-bottom:calc(clamp(20px,3.5vw,48px) + env(safe-area-inset-bottom,0px))}
+.tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:clamp(14px,2.2vw,24px)}
+.tete-d{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em}
+.resume{margin:6px 0 0;color:var(--bmut);max-width:68ch}
+.bascule{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--bink);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.rond{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.22);transition:background .2s}
+.rond::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--bink);transition:transform .2s}
+.bascule[aria-pressed=true] .rond{background:var(--acc)}
+.bascule[aria-pressed=true] .rond::after{transform:translateX(14px)}
+.jeu{display:grid;gap:14px;grid-template-areas:"ti" "pl" "mo" "co" "ac" "fe" "su"}
+.ti{grid-area:ti}.pl{grid-area:pl}.mo{grid-area:mo}.co{grid-area:co}.ac{grid-area:ac}.fe{grid-area:fe}.su{grid-area:su}
+@media(min-width:900px){.jeu{grid-template-columns:minmax(0,620px) minmax(340px,1fr);grid-template-rows:repeat(5,auto) 1fr;grid-template-areas:"pl ti" "pl mo" "pl co" "pl ac" "pl fe" "pl su";column-gap:clamp(24px,3vw,40px)}.pl{position:sticky;top:12px;align-self:start}}
+.grp-nom{margin:0 0 2px;color:var(--bmut);font-size:14px}
+.ti-l{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ti h2{font:700 clamp(24px,2.6vw,30px)/1.12 Spectral,Georgia,serif;letter-spacing:-.01em}
+.plan{margin:6px 0 0;color:var(--bmut)}
+.plan:empty{display:none}
+.f-coups{margin:8px 0 0;font:500 18px/1.45 Spectral,Georgia,serif;color:var(--bink)}
+.fav{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:var(--bink);cursor:pointer}
+.fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.fav[aria-pressed=true] svg{fill:#f2c14e;stroke:#f2c14e}
+.plateau{position:relative;width:100%;max-width:min(620px,calc(100svh - 120px));aspect-ratio:1;margin-inline:auto;border:clamp(6px,1.2vw,11px) solid var(--cadre);border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,.12),0 12px 24px -14px rgba(0,0,0,.7);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+@media(max-width:899px){.plateau{max-width:min(560px,calc(100svh - 160px))}}
+.cases,.pieces{position:absolute;inset:0}
+.cases{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.sq{position:relative}
+.sq.cl{background:var(--sl)}.sq.cf{background:var(--sd)}
+.co-l{position:absolute;font:600 13px/1 Inter,system-ui,sans-serif;pointer-events:none}
+.co-l.f{right:5%;bottom:4%}.co-l.r{left:5%;top:5%}
+.cl .co-l{color:var(--sd)}.cf .co-l{color:var(--sl)}
+.sq.der::before,.sq.sel::before,.sq.rouge::before,.sq.juste::before{content:"";position:absolute;inset:0}
+.sq.der::before{background:rgba(255,204,61,.38)}
+.sq.sel::before{background:rgba(255,204,61,.62)}
+.sq.rouge::before{background:rgba(214,46,22,.72);animation:eclat .9s ease-out forwards}
+.sq.juste::before{background:rgba(38,160,86,.6);animation:eclat .9s ease-out forwards}
+@keyframes eclat{to{opacity:0}}
+.sq.cible::after{content:"";position:absolute;inset:36%;border-radius:50%;background:rgba(30,15,6,.32)}
+.sq.cible.prise::after{inset:4%;background:none;box-shadow:inset 0 0 0 5px rgba(30,15,6,.32)}
+.sq.indice::after{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:inset 0 0 0 4px var(--acc),0 0 0 2px rgba(255,255,255,.5)}
+.pieces{pointer-events:none}
+.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .2s cubic-bezier(.3,.7,.3,1);will-change:transform}
+.pc svg{display:block;width:100%;height:100%}
+.pc.drag{transition:none;z-index:3}
+.pc.sans{transition:none}
+.pk{stroke-width:3.2;stroke-linejoin:round}
+.pc.w .pk{fill:url(#gw);stroke:#2a1c12}.pc.b .pk{fill:url(#gb);stroke:#0b0705}
+.pd{fill:none;stroke-width:3;stroke-linecap:round}
+.pc.w .pd{stroke:#2a1c12}.pc.b .pd{stroke:#dcc49c}
+.pe{stroke:none}.pc.w .pe{fill:#2a1c12}.pc.b .pe{fill:#dcc49c}
+.po{fill:rgba(0,0,0,.22)}
+.fl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.fl polygon{stroke-linejoin:round}
+.fl .rep{fill:var(--acc);fill-opacity:.85;stroke:rgba(0,0,0,.3);stroke-width:.02}
+.fl .mot{fill:#3d9446;fill-opacity:.82;stroke:rgba(0,0,0,.3);stroke-width:.02}
+.fl .autre{fill:rgba(28,14,5,.45);stroke:rgba(255,255,255,.4);stroke-width:.015}
+.badge{position:absolute;left:0;top:0;width:12.5%;height:12.5%;pointer-events:none;z-index:4;transition:transform .2s cubic-bezier(.3,.7,.3,1)}
+.badge .jb{position:absolute;right:-12%;top:-12%;width:46%;height:46%;font-size:clamp(9px,1.5vw,15px);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.badge .jb svg{width:62%;height:62%}
+.jb{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;font:800 11px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:-.05em;color:#fff}
+.jb svg{width:14px;height:14px}
+.jb.pt{width:18px;height:18px;font-size:10px}
+.jb.pt svg{width:12px;height:12px}
+.jb.att{background:var(--rule2)}
+.j-bri{background:#139c93}.j-tb{background:#3d7cc4}.j-mei{background:#5a9a2a}.j-exc{background:#76a53b}.j-bon{background:#8a9763}.j-liv{background:#9c7650}.j-imp{background:#dca416;color:#231800}.j-err{background:#e2761a}.j-gaf{background:#cc2c24}
+.reglages{display:grid;gap:10px}
+.champ{display:grid;gap:5px}
+.lab{font-size:13px;font-weight:600;color:var(--bmut)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px;border-radius:10px;background:rgba(255,255,255,.1)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+#r-camp .seg3{grid-template-columns:1fr 1fr auto}
+#r-camp [data-camp=deux]{padding:0 14px}
+.seg5{display:flex;flex-wrap:wrap}
+.seg5 button{flex:1 1 86px}
+.seg button{min-height:44px;border:0;border-radius:8px;background:none;color:var(--bink);font:600 15px/1.1 Inter,system-ui,sans-serif;cursor:pointer;padding:0 6px}
+.seg button:hover{background:rgba(255,255,255,.1)}
+.seg button[aria-pressed=true]{background:#f9ede9;color:#1f1316}
+.coach{background:var(--card);color:var(--ink);border-radius:10px;padding:16px 18px;display:grid;align-content:start;gap:6px;min-height:150px}
+.coach p{margin:0}
+.coach p:empty{display:none}
+.tagc{font:600 13px/1.35 Inter,system-ui,sans-serif;color:var(--mut)}
+.ret,.adv{display:flex;align-items:flex-start;gap:8px}
+.ret{font-weight:600}.ret.ok{color:var(--grn)}.ret.non{color:var(--red)}
+.adv{color:var(--mut)}
+.ret .jb,.adv .jb{margin-top:1px}
+.cons{font:700 22px/1.25 Spectral,Georgia,serif}
+.pq{white-space:pre-line;color:var(--mut)}
+.bas{display:flex;justify-content:flex-end;margin:-6px -4px -10px 0}
+.lien{min-height:44px;padding:0 4px;border:0;background:none;color:var(--acc);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ti .lien{color:var(--bink);margin-top:4px;padding:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions:not(:has(> :not([hidden]))){display:none}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--bink);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.btn.prim{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn.prim:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 85%,#000)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.feuille{background:var(--card);color:var(--ink);border-radius:10px;padding:8px 16px}
+.feuille ol{position:relative;list-style:none;margin:0;padding:0;columns:2 12em;column-gap:20px}
+.feuille.longue ol{columns:auto;max-height:300px;overflow-y:auto}
+.feuille li{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:38px;border-bottom:1px solid var(--rule);break-inside:avoid}
+.nb{color:var(--mut);font:500 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.m{justify-self:start;display:inline-flex;align-items:center;gap:5px;padding:3px 6px;border:0;border-radius:999px;background:none;color:inherit;font:500 17px/1.2 Spectral,Georgia,serif;white-space:nowrap}
+button.m{cursor:pointer}
+button.m:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.m.ici{background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:700}
+.m.futur{opacity:.38}
+.m.rate{color:var(--red)}
+.m.hors{color:var(--acc);font-weight:700}
+.leg-f{margin:8px 0 4px;color:var(--mut);font-size:13px}
+.prec{margin:8px 0 4px;font-weight:600}
+.su{background:var(--card);color:var(--ink);border-radius:10px;padding:14px 16px}
+.su:empty{display:none}
+.su section+section{margin-top:16px}
+.su h3{font:700 16px/1.3 Inter,system-ui,sans-serif;margin:0 0 10px}
+.su ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.suite{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline;min-height:48px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font:500 15px/1.3 Inter,system-ui,sans-serif}
+.suite:hover{border-color:var(--mut)}
+.suite .k{font:700 18px/1 Spectral,Georgia,serif;white-space:nowrap}
+.suite .b{grid-column:2;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.suite .c{grid-column:1/-1;color:var(--mut);font:500 15px/1.35 Spectral,Georgia,serif}
+.vide,.petit{color:var(--mut);margin:0}
+.petit{font-size:13px;margin-top:8px}
+.qchoix{display:grid;gap:8px}
+.qr{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--rule2);border-radius:10px;background:var(--card);color:var(--ink);text-align:left;font:600 16px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+.qr:hover:not(:disabled){border-color:var(--mut)}
+.qr:disabled{cursor:default}
+.qr.ok{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 14%,var(--card))}
+.qr.non{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.scroll{overflow-x:auto}
+.bilan table{width:100%;border-collapse:collapse;font-size:15px}
+.bilan th,.bilan td{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bilan th{font-size:13px;color:var(--mut);font-weight:600}
+.bilan th:first-child,.bilan td:first-child{text-align:left}
+.lb{display:inline-flex;align-items:center;gap:8px}
+.bilan tr.zero td{color:var(--mut)}
+.bilan tr.zero .jb{opacity:.5}
+.bilan tr.acc td{font-weight:700;font-size:18px}
+.cherche{display:grid;gap:6px;max-width:560px;margin-bottom:12px}
+.lab-q{font-size:14px;font-weight:600;color:var(--mut)}
+#q{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--rule2);border-radius:10px;background:var(--card);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.nbv{font-size:14px;font-weight:500;color:var(--mut)}
+.tag{font:600 12px/1 Inter,system-ui,sans-serif;padding:5px 8px;border-radius:999px;background:color-mix(in srgb,var(--grn) 14%,transparent);color:var(--grn);white-space:nowrap}
+.tag.n{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.tag.a{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.vars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 14px;align-items:start}
+.vars summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:8px;cursor:pointer;font-weight:600;list-style:none}
+.vars summary::-webkit-details-marker{display:none}
+.vars summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .2s}
+.vars details[open]>summary::before{transform:rotate(45deg)}
+.vars summary:hover{background:var(--chip)}
+.vars details ul{list-style:none;margin:0 0 6px 13px;padding:0 0 0 8px;display:grid;gap:2px;border-left:2px solid var(--rule)}
+.ln{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:baseline;min-height:44px;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:500 15px/1.3 Inter,system-ui,sans-serif}
+.ln:hover{background:var(--chip)}
+.ln.cur{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.ln-n{font-weight:600}
+.ln-n .et{width:14px;height:14px;margin-left:4px;vertical-align:-1px;fill:#d9a21b}
+.ln-k{font:600 16px/1.35 Spectral,Georgia,serif}
+.ln-c{grid-column:1;font:500 15px/1.3 Spectral,Georgia,serif;color:var(--mut)}
+.ln-s{grid-column:2;grid-row:1/3;align-self:center;font-size:13px;font-weight:600;white-space:nowrap;color:var(--mut)}
+.ln-s.due{color:var(--red)}.ln-s.sue{color:var(--grn)}
+.res section{margin-bottom:18px}
+.res h3{font:700 18px/1.3 Spectral,Georgia,serif;margin:0 0 6px}
+.cpt{margin:0 0 12px;color:var(--mut);font-size:14px}
+.cpt:empty{display:none}
+.legende h2{font:700 clamp(24px,2.6vw,30px)/1.15 Spectral,Georgia,serif}
+.h1a{color:inherit;text-decoration:none}
+.h1a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+body[data-vue=jeu] h1{font-size:clamp(24px,2.6vw,30px)}
+.top .cherche{margin:0;max-width:620px}
+.top .lab-q{color:var(--bmut)}
+.fil{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;margin:-6px 0 10px;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--bmut)}
+.fil a,.fil [aria-current]{display:inline-flex;align-items:center;min-height:44px}
+.fil a{color:var(--bink);text-decoration:underline;text-decoration-color:rgba(249,237,233,.45);text-underline-offset:4px}
+.fil a:hover{text-decoration-color:currentColor}
+.menu>:first-child{margin-top:0}
+.m-h{font:700 clamp(26px,3vw,36px)/1.15 Spectral,Georgia,serif;letter-spacing:-.01em}
+.m-intro{margin:6px 0 0;color:var(--mut);max-width:68ch}
+.m-t{font:700 clamp(22px,2.4vw,28px)/1.2 Spectral,Georgia,serif;margin:36px 0 14px}
+.m-s{display:flex;align-items:baseline;gap:8px;font:700 18px/1.3 Inter,system-ui,sans-serif;margin:28px 0 12px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.tuiles.coups{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.tuile.coup{grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:baseline}
+.tuile.coup .t-c{grid-row:span 2;min-width:2.4em}
+.tuile{display:grid;align-content:start;gap:5px;width:100%;min-height:44px;padding:16px 18px;border:1px solid var(--rule2);border-radius:12px;background:var(--card);color:var(--ink);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.tuile:hover{border-color:var(--mut);background:var(--chip)}
+.t-c{font:700 32px/1.05 Spectral,Georgia,serif;letter-spacing:-.01em}
+.t-n{font:700 19px/1.2 Spectral,Georgia,serif}
+.t-d{font:500 15px/1.4 Spectral,Georgia,serif;color:var(--mut)}
+.t-m{font-size:13px;font-weight:600;color:var(--mut)}
+.t-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.haut{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.reprendre{display:grid;align-content:start;gap:3px;width:100%;padding:14px 18px;border:1px solid var(--rule2);border-left:5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--ink);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.reprendre:hover{background:var(--chip)}
+.reprendre.rev{border-left-color:var(--red)}
+.r-l{font-size:13px;font-weight:700;color:var(--acc)}
+.reprendre.rev .r-l{color:var(--red)}
+.reprendre.mp{border-left-color:var(--grn)}
+.reprendre.mp .r-l{color:var(--grn)}
+.barre{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--rule)}
+.barre i{display:block;height:100%}
+.bv{background:var(--grn)}.bn{background:color-mix(in srgb,var(--mut) 45%,transparent)}.bd{background:var(--red)}
+.suite.mc{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;row-gap:6px}
+.mc .mc-n{font-size:13px;font-weight:600;color:var(--mut)}
+.mc .mc-p{font:700 17px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.mc .barre{grid-column:1/-1}
+.su .mc .c{font:500 13px/1.3 Inter,system-ui,sans-serif}
+.mp-ici{margin:-4px 0 10px;color:var(--mut);font-size:14px}
+.mp-tete{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.mp-tete p{margin:0;flex:1 1 280px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.puces button{min-height:44px;padding:0 14px;border:1px solid var(--rule2);border-radius:999px;background:var(--card);color:var(--ink);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.puces button:hover{background:var(--chip)}
+.puces button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mp-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.mp-c{padding:14px 16px;border:1px solid var(--rule2);border-radius:12px;background:var(--card)}
+.mp-c b{display:block;font:700 clamp(28px,4vw,42px)/1 Spectral,Georgia,serif;white-space:nowrap}
+.mp-c span{display:block;font-weight:600;margin-top:6px}
+.mp-c small{color:var(--mut);font-size:13px}
+.mp-c.v b{color:var(--grn)}.mp-c.d b{color:var(--red)}
+.barre.mp-gros{height:14px;margin-top:12px}
+.mp-rows,.mp-ouv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mp-cps{margin-top:14px}
+.mp-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(80px,1.2fr) 3.6em;align-items:center;gap:6px 14px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;text-align:left}
+button.mp-row{cursor:pointer}
+button.mp-row:hover{border-color:var(--mut);background:var(--chip)}
+.mp-nom{font:700 17px/1.2 Spectral,Georgia,serif}
+.mp-n{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.mp-p{font-weight:700;text-align:right;white-space:nowrap}
+.mp-contre{margin:16px 0 8px;font-weight:600}
+.mp-o{display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(80px,1fr) 3.6em auto;align-items:center;gap:8px 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.mp-ot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.mp-ot a,.mp-ot>span:first-child{font:700 17px/1.25 Spectral,Georgia,serif;color:var(--ink)}
+.mp-os{flex-basis:100%;color:var(--mut);font-size:13px}
+.tag.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.mp-imp{margin-top:36px;padding:18px;border:1px solid var(--rule2);border-radius:12px;background:var(--card)}
+.mp-imp .m-s{margin-top:0}
+.mp-l label{display:block;font-weight:600;margin-bottom:6px}
+.mp-li{display:flex;flex-wrap:wrap;gap:8px}
+.mp-li input{flex:1 1 200px;min-height:44px;padding:0 12px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.mp-li input:focus-visible,.mp-coller textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.mp-et{margin:18px 0 8px}
+.mp-mois{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px}
+.mp-mois a{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 12px;border:1px solid var(--rule2);border-radius:8px;color:var(--acc);font-weight:600;text-decoration:none}
+.mp-mois a:hover{background:var(--chip)}
+.mp-mois small{color:var(--mut);font-weight:500;font-size:12px}
+.mp-depot{position:relative;display:grid;place-items:center;gap:4px;min-height:110px;padding:16px;border:2px dashed var(--rule2);border-radius:12px;text-align:center;cursor:pointer}
+.mp-depot.sur,.mp-depot:hover{border-color:var(--acc);background:var(--chip)}
+.mp-depot input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.mp-depot span{font-weight:700;color:var(--acc)}
+.mp-depot small{color:var(--mut)}
+.mp-depot:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.mp-coller{margin-top:12px}
+.mp-coller summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.mp-coller textarea{display:block;width:100%;margin:6px 0 8px;padding:10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);font:14px/1.4 ui-monospace,Consolas,monospace}
+.mp-msg{margin:14px 0 0;font-weight:600;color:var(--grn)}
+.mp-msg:empty{display:none}
+.mp-claude{margin:16px 0 4px;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--chip)}
+.mp-claude p{margin:0}
+.mp-claude p+p{margin-top:8px;color:var(--mut)}
+.mp-calc{margin-top:18px}
+.mp-del{margin-top:22px;color:var(--mut)}
+@media(max-width:600px){.mp-chiffres{gap:8px}.mp-c{padding:12px}.mp-row,.mp-o{grid-template-columns:minmax(0,1fr) auto 3.6em}.mp-row .mp-p,.mp-o .mp-p{grid-row:1;grid-column:3}.mp-row .barre,.mp-o .barre{grid-column:1/-1;grid-row:2}.mp-o .btn{grid-column:1/-1;grid-row:3}}
+.r-n{font:700 19px/1.25 Spectral,Georgia,serif}
+.r-c{font:500 15px/1.4 Spectral,Georgia,serif;color:var(--mut)}
+.plus{margin:14px 0 0}
+.plus .lien{padding:0;display:inline-flex;align-items:center}
+.rares{margin-top:12px}
+.rares>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--mut);list-style:none}
+.rares>summary::-webkit-details-marker{display:none}
+.rares>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.rares[open]>summary::before{transform:rotate(45deg)}
+.rares>summary:hover{background:var(--chip)}
+.rares .tuiles{margin-top:8px}
+.toutes{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:24px}
+.toutes li{break-inside:avoid}
+.toutes a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.toutes a:hover{background:var(--chip)}
+.toutes span{color:var(--mut);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.fp{max-width:820px}
+.fp-t{display:grid;gap:8px}
+.fp-i{margin:12px 0 0;max-width:68ch}
+.fp-m{margin:8px 0 0;color:var(--mut);font-size:15px}
+.fp-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fp-c{margin:10px 0 0;font:500 17px/1.45 Spectral,Georgia,serif}
+.fp-c span{font:600 14px/1 Inter,system-ui,sans-serif;color:var(--mut)}
+.menu .btn{border-color:var(--rule2);color:var(--ink)}
+.menu .btn:hover:not(:disabled){background:var(--chip)}
+.menu .btn.prim{border-color:var(--acc);background:var(--acc);color:var(--accink)}
+.menu .btn.prim:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 85%,#000)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.grp .m-s{margin-top:20px}
+.grp .vars{display:block;columns:2 340px;column-gap:24px}
+.grp .vars>li{break-inside:avoid}
+a.ln{text-decoration:none}
+.res h3 a{color:inherit;text-decoration:none}
+.res h3 a:hover{text-decoration:underline}
+.menu .lien{min-height:0;padding:0}
+.credit{margin:36px 0 0;color:var(--mut);font-size:14px}
+a:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.legende{margin-top:clamp(32px,5vw,56px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--rule)}
+.leg{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px 28px}
+.leg li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.leg b{font-weight:700}
+.methode{margin:22px 0 0;color:var(--mut);max-width:78ch;font-size:15px}
+.sauve{margin:8px 0 0;color:var(--mut);font-size:14px}
+.sauve:empty{display:none}
+@media(prefers-reduced-motion:reduce){.pc,.badge,.rond,.rond::after,.vars summary::before{transition:none}.sq.rouge::before,.sq.juste::before{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<linearGradient id="gw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2d4bd"/></linearGradient>
+<linearGradient id="gb" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4e4036"/><stop offset="1" stop-color="#16100c"/></linearGradient>
+</defs></svg>
+<div class="band top">
+  <div class="wrap">
+    <header class="tete">
+      <div><h1><a class="h1a" href="#accueil">Toutes les ouvertures</a></h1><p id="resume" class="resume">Chargement du catalogue…</p></div>
+      <div class="tete-d">
+        <button id="sons" class="bascule" type="button" aria-pressed="true" hidden><span class="rond" aria-hidden="true"></span>Sons</button>
+        <button id="voix" class="bascule" type="button" aria-pressed="false" hidden><span class="rond" aria-hidden="true"></span>Voix</button>
+        <button id="cta" class="btn prim" type="button" data-a="revision" hidden>Révision du jour</button>
+      </div>
+    </header>
+    <div id="cherche" class="cherche"><label for="q" class="lab-q">Chercher une ouverture</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Londres, sicilienne, C47, 1.d4 d5 2.Ff4…"></div>
+    <nav id="fil" class="fil" aria-label="Où tu es" hidden></nav>
+    <section id="jeu" class="jeu" aria-label="Échiquier et entraînement" hidden>
+      <div class="ti">
+        <p id="f-fam" class="grp-nom"></p>
+        <div class="ti-l"><h2 id="f-nom">Toutes les ouvertures</h2><button id="f-fav" class="fav" type="button" data-a="fav" aria-pressed="false" aria-label="Ajouter cette variante aux favoris" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button></div>
+        <p id="f-idee" class="plan"></p>
+        <p id="f-coups" class="f-coups"></p>
+      </div>
+      <div class="pl"><div id="plateau" class="plateau" aria-label="Échiquier"><div id="cases" class="cases"></div><div id="pieces" class="pieces"></div><svg id="fleche" class="fl" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true"></svg><div id="badge" class="badge" hidden></div></div></div>
+      <div class="mo reglages">
+        <div class="seg seg5" role="group" aria-label="Entraînement">
+          <button type="button" data-mode="decouvrir" aria-pressed="true">Découvrir</button>
+          <button type="button" data-mode="apprendre" aria-pressed="false">Apprendre</button>
+          <button type="button" data-mode="reviser" aria-pressed="false">Réviser</button>
+          <button type="button" data-mode="jouer" aria-pressed="false">Jouer</button>
+          <button type="button" data-mode="quiz" aria-pressed="false">Quiz</button>
+        </div>
+        <div id="r-camp" class="champ"><span id="lab-camp" class="lab">Je joue</span><div class="seg seg3" role="group" aria-labelledby="lab-camp"><button type="button" data-camp="w" aria-pressed="true">Blancs</button><button type="button" data-camp="b" aria-pressed="false">Noirs</button><button type="button" data-camp="deux" aria-pressed="false">Les deux camps</button></div></div>
+        <div id="r-niveau" class="champ" hidden><span id="lab-niv" class="lab">Niveau de l'ordinateur</span><div class="seg seg3" role="group" aria-labelledby="lab-niv"><button type="button" data-niv="facile" aria-pressed="false">Facile</button><button type="button" data-niv="moyen" aria-pressed="true">Moyen</button><button type="button" data-niv="fort" aria-pressed="false">Fort</button></div></div>
+        <div id="r-quiz" class="champ" hidden><span id="lab-quiz" class="lab">Questions sur</span><div class="seg seg3" role="group" aria-labelledby="lab-quiz"><button type="button" data-portee="populaires" aria-pressed="true">Populaires</button><button type="button" data-portee="famille" aria-pressed="false">Cette famille</button><button type="button" data-portee="favoris" aria-pressed="false">Favoris</button></div></div>
+      </div>
+      <div class="co coach" aria-live="polite"><p id="c-tag" class="tagc"></p><p id="c-ret" class="ret"></p><p id="c-adv" class="adv"></p><p id="c-cons" class="cons"></p><p id="c-pq" class="pq"></p><div class="bas"><button class="lien ecoute" type="button" data-a="ecouter">Écouter</button></div></div>
+      <div id="actions" class="ac actions">
+        <button class="btn" type="button" data-a="d-debut" id="b-d-debut" hidden>Début</button>
+        <button class="btn" type="button" data-a="d-prec" id="b-d-prec" hidden>Précédent</button>
+        <button class="btn prim" type="button" data-a="d-suiv" id="b-d-suiv" hidden>Suivant</button>
+        <button class="btn" type="button" data-a="d-fin" id="b-d-fin" hidden>Fin</button>
+        <button class="btn" type="button" data-a="d-ligne" id="b-d-ligne" hidden>Revenir à la ligne</button>
+        <button class="bascule" type="button" data-a="d-moteur" id="b-d-moteur" aria-pressed="false" hidden><span class="rond" aria-hidden="true"></span>Meilleurs coups</button>
+        <button class="btn" type="button" data-a="t-indice" id="b-t-indice" hidden>Indice</button>
+        <button class="btn" type="button" data-a="t-voir" id="b-t-voir" hidden>Voir le coup</button>
+        <button class="btn" type="button" data-a="t-explorer" id="b-t-explorer" hidden>Explorer ce coup</button>
+        <button class="btn prim" type="button" data-a="t-reviser" id="b-t-reviser" hidden>Rejouer de mémoire</button>
+        <button class="btn" type="button" data-a="t-jouer" id="b-t-jouer" hidden>Jouer la suite contre l'ordinateur</button>
+        <button class="btn" type="button" data-a="t-suivante" id="b-t-suivante" hidden>Variante suivante</button>
+        <button class="btn" type="button" data-a="t-recommencer" id="b-t-recommencer" hidden>Recommencer</button>
+        <button class="btn" type="button" data-a="j-conseil" id="b-j-conseil" hidden>Meilleur coup</button>
+        <button class="btn prim" type="button" data-a="j-ordi" id="b-j-ordi" hidden>Coup de l'ordinateur</button>
+        <button class="btn" type="button" data-a="j-annuler" id="b-j-annuler" hidden>Reprendre mon coup</button>
+        <button class="btn" type="button" data-a="j-abandon" id="b-j-abandon" hidden>Abandonner</button>
+        <button class="btn" type="button" data-a="j-rejouer" id="b-j-rejouer" hidden>Recommencer la partie</button>
+        <button class="btn prim" type="button" data-a="q-suivante" id="b-q-suivante" hidden>Question suivante</button>
+        <button class="btn" type="button" data-a="q-voir" id="b-q-voir" hidden>Voir cette ouverture</button>
+        <button class="btn" type="button" data-a="flip" id="b-flip" hidden>Retourner l'échiquier</button>
+      </div>
+      <div id="feuille" class="fe feuille" aria-label="Feuille de partie"></div>
+      <div id="su" class="su" aria-live="polite"></div>
+    </section>
+  </div>
+</div>
+<main class="band">
+  <div class="wrap">
+    <section id="menu" class="menu" aria-label="Les ouvertures"><p class="vide">Chargement du catalogue…</p></section>
+    <section id="legende" class="legende" aria-labelledby="t-leg" hidden>
+      <h2 id="t-leg">Comment tes coups sont jugés</h2>
+      <ul id="leg" class="leg"></ul>
+      <p class="methode">Chaque coup joué hors de la ligne (en Découvrir, en Jouer, ou une erreur à l'entraînement) est analysé par le moteur de l'appli, qui tourne dans ton navigateur sans connexion. Le jugement compare tes chances de gain avant et après le coup ; la précision résume tous tes coups sur 100 (100 = toujours le meilleur coup). Ce moteur est moins fort que celui de chess.com : il sert à t'entraîner, jamais pendant une vraie partie en ligne (c'est interdit par le fair-play). Réviser : une variante rejouée sans faute revient de plus en plus tard (1, 3, 7, 14 puis 30 jours). Liste des ouvertures : base libre de lichess (domaine public), noms traduits en français.</p>
+    </section>
+    <p id="sauve" class="sauve"></p>
+    <p id="voix-info" class="sauve"></p>
+  </div>
+</main>
+<script src="moteur.js"></script>
+<script src="explications.js"></script>
+<script src="ia.js"></script>
+<script>
+{
+const E = window.Echecs, EX = window.Explications;
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CLE = "toutes-ouvertures-v1", CLE_PREF = "toutes-ouvertures-prefs", INTER = [0, 1, 3, 7, 14, 30], MAT = 30000;
+const MODES = ["decouvrir", "apprendre", "reviser", "jouer", "quiz"], CAMPS = ["w", "b", "deux"], NIV = { facile: "facile", moyen: "moyen", fort: "fort" };
+const jour = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const dansJours = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return jour(d); };
+const ecart = (iso) => { const [y, m, d] = iso.split("-").map(Number), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(y, m - 1, d) - t) / 864e5); };
+const quand = (j) => (j <= 0 ? "aujourd'hui" : j === 1 ? "demain" : "dans " + j + " jours");
+const numero = (i) => Math.floor(i / 2) + 1 + (i % 2 ? "…" : ".");
+const maj = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
+/* « L'idée : les Blancs… » : minuscule après les deux-points, sauf pour un coup (Cf3) */
+const ideeTxt = (t) => (/^(?![RDTFC][a-h]?[1-8]?x?[a-h][1-8])[A-ZÀÂÉÈÊÎÔÛÇ][a-zàâäéèêëîïôöûüç]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+const norm = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Version installable (site hors de Claude, fabriqué par construire-site.js) : pas de compte Claude, mais l'appli lit chess.com elle-même */
+const AUTONOME = window.OUVERTURES_AUTONOME === true;
+const melanger = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pluriel = (n, un, plus) => n.toLocaleString("fr-FR") + " " + (n > 1 ? plus : un);
+const memeCoup = (a, b) => !!(a && b && a.de === b.de && a.a === b.a && (a.promo || "") === (b.promo || ""));
+const versCoup = (pos, c) => (c ? E.legaux(pos).find((m) => memeCoup(m, c)) || null : null);
+const chances = (s) => (Math.abs(s) >= MAT - 500 ? Math.sign(s) : 2 / (1 + Math.exp(-0.00368208 * s)) - 1);
+const wp = (s) => 50 + 50 * chances(s);
+const texteSuite = (frs, d) => frs.map((f, j) => { const i = d + j; return (i % 2 === 0 ? i / 2 + 1 + "." : j === 0 ? Math.floor(i / 2) + 1 + "…" : "") + f; }).join(" ");
+
+/* Réglages de cet appareil */
+const PREF = { camp: "w", mode: "decouvrir", niveau: "moyen", voix: false, sons: true, moteur: false, portee: "populaires", record: 0, filtre: "pop", id: "", cadence: "", mpcamp: "" };
+try { const p = JSON.parse(localStorage.getItem(CLE_PREF) || "{}"); if (p && typeof p === "object") for (const k in PREF) if (typeof p[k] === typeof PREF[k]) PREF[k] = p[k]; } catch (e) {}
+if (!CAMPS.includes(PREF.camp)) PREF.camp = "w";
+if (!MODES.includes(PREF.mode)) PREF.mode = "decouvrir";
+if (!NIV[PREF.niveau]) PREF.niveau = "moyen";
+if (!["populaires", "famille", "favoris"].includes(PREF.portee)) PREF.portee = "populaires";
+const prefs = () => { try { localStorage.setItem(CLE_PREF, JSON.stringify(PREF)); } catch (e) {} };
+const S = { k: -1, mode: PREF.mode, camp: PREF.camp, retourne: false, revue: false };
+
+/* Progression : { lignes: { id: { b: boîte 0-5, du: date, n, e, t, c: camp } }, fav: { id: { v: 0|1, t } } } */
+const propre = (o) => {
+  const r = { lignes: {}, fav: {} };
+  if (!o || typeof o !== "object") return r;
+  const L = o.lignes && typeof o.lignes === "object" ? o.lignes : {}, F = o.fav && typeof o.fav === "object" ? o.fav : {};
+  for (const id in L) { const e = L[id]; if (/^[a-z0-9]{1,12}$/.test(id) && e && Number.isInteger(e.b) && e.b >= 0 && e.b <= 5 && /^\d{4}-\d\d-\d\d$/.test(e.du)) r.lignes[id] = { b: e.b, du: e.du, n: Number(e.n) || 0, e: Number(e.e) || 0, t: Number(e.t) || 0, c: CAMPS.includes(e.c) ? e.c : "w" }; }
+  for (const id in F) { const e = F[id]; if (/^[a-z0-9]{1,12}$/.test(id) && e && (e.v === 0 || e.v === 1)) r.fav[id] = { v: e.v, t: Number(e.t) || 0 }; }
+  return r;
+};
+const fusion = (a, b) => {
+  const r = { lignes: Object.assign({}, a.lignes), fav: Object.assign({}, a.fav) };
+  for (const k in b.lignes) if (!r.lignes[k] || b.lignes[k].t > r.lignes[k].t) r.lignes[k] = b.lignes[k];
+  for (const k in b.fav) if (!r.fav[k] || b.fav[k].t > r.fav[k].t) r.fav[k] = b.fav[k];
+  return r;
+};
+let prog = { lignes: {}, fav: {} }, compte = null, ecriture = null, encore = false;
+try { prog = propre(JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (e) {}
+function sauve() { $("sauve").textContent = compte ? "Ta progression et tes favoris sont enregistrés sur ton compte Claude : tu les retrouves aussi sur ton téléphone." : AUTONOME ? "Ta progression et tes favoris sont enregistrés sur cet appareil." : "Ta progression et tes favoris sont enregistrés dans ce navigateur."; }
+function envoyer() {
+  if (!compte) return;
+  if (ecriture) { encore = true; return; }
+  ecriture = Promise.resolve().then(() => compte.set({ lignes: prog.lignes, fav: prog.fav, maj: Date.now() })).catch(() => { compte = null; sauve(); }).finally(() => { ecriture = null; if (encore) { encore = false; envoyer(); } });
+}
+function enregistrer() { try { localStorage.setItem(CLE, JSON.stringify(prog)); } catch (e) {} envoyer(); }
+const estFav = (id) => !!(prog.fav[id] && prog.fav[id].v);
+function statut(id) {
+  const e = prog.lignes[id];
+  if (!e) return { k: "neuve", t: "" };
+  const j = ecart(e.du);
+  if (j <= 0) return { k: "due", t: "À réviser" };
+  return e.b >= 3 ? { k: "sue", t: "Sue" } : { k: "ok", t: maj(quand(j)) };
+}
+
+/* Voix : synthèse vocale du navigateur, voix française si l'appareil en a une */
+const peutParler = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+let voixFr = null;
+function voixUI() {
+  $("voix").hidden = !peutParler;
+  $("voix").setAttribute("aria-pressed", String(PREF.voix));
+  for (const b of document.querySelectorAll(".ecoute")) b.hidden = !peutParler;
+  $("voix-info").textContent = peutParler && PREF.voix ? (voixFr ? "Voix utilisée : " + voixFr.name + "." : "Pas de voix française sur cet appareil : la lecture utilise la voix par défaut.") : "";
+}
+function choisirVoix() {
+  if (!peutParler) return;
+  const note = (v) => (/fr[-_]FR/i.test(v.lang) ? 2 : 0) + (/natural|neural|online|google|premium|enhanced|amélie|thomas|denise|henri|hortense|julie|paul/i.test(v.name) ? 1 : 0);
+  voixFr = speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang)).sort((a, b) => note(b) - note(a))[0] || null;
+  voixUI();
+}
+function dire(texte, force) {
+  if (!texte || !peutParler || !(PREF.voix || force)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(E.oral(texte));
+    u.lang = voixFr ? voixFr.lang : "fr-FR";
+    if (voixFr) u.voice = voixFr;
+    if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 60); } else speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const taire = () => { if (peutParler) try { speechSynthesis.cancel(); } catch (e) {} };
+
+/* Sons des coups, fabriqués dans la page (aucun fichier) : « poc » de bois, prise plus sèche, échec, roque, promotion, erreur, fin de partie.
+   Le navigateur n'autorise le son qu'après un geste : le premier clic ou la première touche allume le son. */
+const AudioC = window.AudioContext || window.webkitAudioContext;
+const SON = { ac: null, sortie: null, bruit: null };
+function audio() {
+  if (!PREF.sons || !AudioC) return null;
+  try {
+    if (!SON.ac) {
+      const ac = new AudioC(), n = Math.floor(ac.sampleRate * 0.08), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      SON.ac = ac; SON.bruit = buf; SON.sortie = ac.createGain(); SON.sortie.gain.value = 0.9; SON.sortie.connect(ac.destination);
+    }
+    if (SON.ac.state === "suspended") SON.ac.resume().catch(() => {});
+    return SON.ac;
+  } catch (e) { return null; }
+}
+function sBruit(t, dur, freq, q, vol) {
+  const ac = SON.ac, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = SON.bruit; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(SON.sortie); s.start(t); s.stop(t + dur + 0.01);
+}
+function sTon(t, dur, f0, f1, vol, type) {
+  const ac = SON.ac, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(SON.sortie); o.start(t); o.stop(t + dur + 0.02);
+}
+const sPoc = (t, v) => { sBruit(t, 0.02, 2300, 1.3, 0.9 * v); sTon(t, 0.075, 540, 320, 0.34 * v); sTon(t, 0.03, 1150, 820, 0.07 * v, "triangle"); };
+function son(type) {
+  const ac = audio();
+  if (!ac) return;
+  const go = () => {
+    const t = ac.currentTime + 0.01;
+    try {
+      if (type === "prise") { sBruit(t, 0.035, 1500, 0.9, 1.3); sTon(t, 0.11, 380, 190, 0.42); sPoc(t + 0.035, 0.55); }
+      else if (type === "roque") { sPoc(t, 1); sPoc(t + 0.1, 0.8); }
+      else if (type === "echec") { sPoc(t, 1); sTon(t + 0.02, 0.2, 1320, 1290, 0.08); sTon(t + 0.02, 0.2, 1980, 1950, 0.035); }
+      else if (type === "promo") { sPoc(t, 1); sTon(t + 0.05, 0.22, 660, 1000, 0.07); }
+      else if (type === "erreur") sTon(t, 0.16, 190, 140, 0.22, "triangle");
+      else if (type === "fin") { sTon(t, 0.3, 523, 523, 0.2); sTon(t + 0.14, 0.45, 784, 784, 0.2); }
+      else sPoc(t, 1);
+    } catch (e) {}
+  };
+  if (ac.state === "running") go(); else ac.resume().then(() => { if (ac.state === "running") go(); }).catch(() => {});
+}
+/* Le son d'un coup posé sur l'échiquier (pos = position avant le coup) */
+function sonCoup(pos, m) {
+  if (!PREF.sons || !SON.ac) return;
+  try { const a = E.jouer(pos, m); son(E.enEchec(a, a.trait === "w") ? "echec" : m.prise || m.enPassant ? "prise" : m.roque ? "roque" : m.promo ? "promo" : "coup"); } catch (e) {}
+}
+function sonsUI() { $("sons").hidden = !AudioC; $("sons").setAttribute("aria-pressed", String(PREF.sons)); }
+for (const ev of ["pointerdown", "keydown", "click"]) document.addEventListener(ev, () => { if (PREF.sons && (!SON.ac || SON.ac.state !== "running")) audio(); }, true);
+
+/* Pièces (cadre 100 × 100) et pastilles des jugements */
+const SOCLE = '<rect class="pk" x="23" y="78" width="54" height="9" rx="3"/>';
+const FORMES = {
+  P: '<path class="pk" d="M39 53L61 53L68 78L32 78Z"/><rect class="pk" x="35" y="45" width="30" height="8" rx="4"/><circle class="pk" cx="50" cy="33" r="12"/>' + SOCLE,
+  R: '<path class="pk" d="M33 78L36 46L64 46L67 78Z"/><path class="pk" d="M27 22L37 22L37 29L45 29L45 22L55 22L55 29L63 29L63 22L73 22L73 40L66 46L34 46L27 40Z"/>' + SOCLE,
+  N: '<path class="pk" d="M33 78C33 68 38 62 44 57C40 57 34 59 28 60C22 60 18 56 19 51C20 46 25 42 31 38L41 27L40 17L48 24C62 24 72 36 72 52C72 62 69 70 69 78Z"/><path class="pd" d="M51 28C60 32 66 41 66 52"/><circle class="pe" cx="39" cy="37" r="2.8"/><circle class="pe" cx="24" cy="51" r="1.8"/>' + SOCLE,
+  B: '<path class="pk" d="M37 71L63 71L67 78L33 78Z"/><path class="pk" d="M50 20C62 30 67 42 64 52C62 58 58 62 56 64L44 64C42 62 38 58 36 52C33 42 38 30 50 20Z"/><rect class="pk" x="34" y="63" width="32" height="8" rx="4"/><circle class="pk" cx="50" cy="15" r="5"/><path class="pd" d="M45 36L56 47"/>' + SOCLE,
+  Q: '<path class="pk" d="M33 78L38 52L62 52L67 78Z"/><path class="pk" d="M30 50L24 26L38 40L50 20L62 40L76 26L70 50Z"/><rect class="pk" x="32" y="48" width="36" height="8" rx="4"/><circle class="pk" cx="24" cy="24" r="4.5"/><circle class="pk" cx="50" cy="17" r="4.5"/><circle class="pk" cx="76" cy="24" r="4.5"/>' + SOCLE,
+  K: '<path class="pk" d="M33 78L38 50L62 50L67 78Z"/><path class="pk" d="M32 50C30 36 40 30 50 30C60 30 70 36 68 50Z"/><rect class="pk" x="32" y="47" width="36" height="8" rx="4"/><path class="pk" d="M46 8L54 8L54 15L61 15L61 23L54 23L54 31L46 31L46 23L39 23L39 15L46 15Z"/>' + SOCLE,
+};
+const svgPiece = (p) => '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse class="po" cx="50" cy="90" rx="28" ry="3.5"/>' + FORMES[p.toUpperCase()] + "</svg>";
+const CAT = { brillant: ["Brillant", "!!", "bri"], tresbon: ["Très bon coup", "!", "tb"], meilleur: ["Meilleur coup", "", "mei"], excellent: ["Excellent", "", "exc"], bon: ["Bon coup", "", "bon"], livre: ["Théorique", "", "liv"], imprecision: ["Imprécision", "?!", "imp"], erreur: ["Erreur", "?", "err"], gaffe: ["Gaffe", "??", "gaf"] };
+const ORDRE = ["brillant", "tresbon", "meilleur", "excellent", "bon", "livre", "imprecision", "erreur", "gaffe"];
+const COCHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.8 3.8 7.2-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICONE = {
+  mei: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 2.2l2.4 5 5.4.7-4 3.7 1.1 5.4L10 14.3 5.1 17l1.1-5.4-4-3.7 5.4-.7z"/></svg>',
+  exc: COCHE, bon: COCHE,
+  liv: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 4.6c2.6-.9 5.1-.6 6.8.9v10.6c-1.8-1.3-4.2-1.6-6.8-.8zM17.5 4.6c-2.6-.9-5.1-.6-6.8.9v10.6c1.8-1.3 4.2-1.6 6.8-.8z"/></svg>',
+};
+const pastille = (cat, cls) => { const c = CAT[cat]; return c ? '<i class="jb j-' + c[2] + (cls ? " " + cls : "") + '" title="' + c[0] + '">' + (c[1] || ICONE[c[2]]) + "</i>" : ""; };
+const ETOILE = '<svg class="et" viewBox="0 0 20 20" aria-label="favori"><path d="M10 2.2l2.4 5 5.4.7-4 3.7 1.1 5.4L10 14.3 5.1 17l1.1-5.4-4-3.7 5.4-.7z"/></svg>';
+
+/* Données : familles.json (noms, idées) + catalogue.json (une ligne par variante, coups ajoutés à sa ligne mère) */
+const GROUPES = [["e4e5", "1.e4 e5"], ["e4", "1.e4, autres réponses"], ["d4d5", "1.d4 d5"], ["d4Nf6", "1.d4 Cf6"], ["d4", "1.d4, autres réponses"], ["c4", "1.c4"], ["Nf3", "1.Cf3"], ["autre", "Autres premiers coups"]];
+const NOM_GROUPE = Object.fromEntries(GROUPES);
+let FAM = [], LIG = [], RACINE = null, PRET = false, indexe = false;
+const PARPOS = new Map(), PARCLE = new Map();
+const noeud = (parent, san, m, pos) => ({ parent, san, m, pos, fils: new Map(), lignes: [], d: parent ? parent.d + 1 : 0, nb: 0, fr: undefined });
+function preparer(fam, cat) {
+  FAM = (Array.isArray(fam) ? fam : []).map((f, i) => ({ i, fr: String(f.fr || ""), en: String(f.en || ""), slug: norm(f.en || f.fr || "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "f" + i, sys: f.sys ? 1 : 0, cases: ["autres"], g: NOM_GROUPE[f.g] ? f.g : "autre", r: Number(f.r) || 0, d: f.d ? 1 : 0, idee: String(f.idee || ""), sous: (Array.isArray(f.sous) && f.sous.length ? f.sous : [{ fr: f.fr, en: f.en, q: "" }]).map((s) => ({ fr: String(s.fr || f.fr || ""), en: String(s.en || ""), q: String(s.q || ""), j: s.j ? String(s.j) : "" })), lignes: [] }));
+  LIG = (Array.isArray(cat) ? cat : []).map((r, k) => ({ k, id: String(r[0]), f: Number(r[1]) | 0, s: Number(r[2]) | 0, eco: String(r[3] || ""), vFr: String(r[4] || ""), vEn: String(r[5] || ""), par: Number.isInteger(r[6]) && r[6] < k ? r[6] : -1, suf: String(r[7] || ""), idee: String(r[8] || ""), n: null, ns: null, q: "" }));
+  RACINE = noeud(null, "", null, E.depart());
+  for (const L of LIG) {
+    const f = FAM[L.f];
+    if (!f || !f.sous[L.s] || !L.suf) continue;
+    let n = L.par >= 0 ? LIG[L.par].n : RACINE;
+    if (!n) continue;
+    try {
+      for (const t of L.suf.split(" ")) {
+        if (!t) continue;
+        const cle = t.replace(/[+#!?]/g, "");
+        let c = n.fils.get(cle);
+        if (!c) { const m = E.depuisSanVite(n.pos, cle); c = noeud(n, cle, m, E.jouer(n.pos, m)); n.fils.set(cle, c); }
+        n = c;
+      }
+    } catch (e) { continue; }
+    if (n === RACINE) continue;
+    L.n = n; n.lignes.push(L.k); f.lignes.push(L.k);
+  }
+  const pile = [RACINE], ordre = [];
+  while (pile.length) {
+    const n = pile.pop(), k = E.cle(n.pos), x = PARPOS.get(k);
+    ordre.push(n);
+    if (!x || x.d > n.d) PARPOS.set(k, n);
+    if (PARCLE.has(k)) PARCLE.get(k).push(n); else PARCLE.set(k, [n]);
+    for (const c of n.fils.values()) pile.push(c);
+  }
+  for (let j = ordre.length - 1; j >= 0; j--) { const n = ordre[j]; n.nb = n.lignes.length; for (const c of n.fils.values()) n.nb += c.nb; }
+}
+function frN(n) {
+  if (n.fr === undefined) { let s = n.san; if (E.enEchec(n.pos, n.pos.trait === "w")) s += E.legaux(n.pos).length ? "+" : "#"; n.fr = E.fr(s); }
+  return n.fr;
+}
+function noeudsDe(L) { if (!L.ns) { const r = []; for (let n = L.n; n && n.parent; n = n.parent) r.unshift(n); L.ns = r; } return L.ns; }
+const texteLigne = (L, max) => { const ns = noeudsDe(L), cut = max && ns.length > max; return texteSuite((cut ? ns.slice(0, max) : ns).map(frN), 0) + (cut ? " …" : ""); };
+const sousDe = (L) => FAM[L.f].sous[L.s];
+const nomComplet = (L) => {
+  const s = sousDe(L), f = FAM[L.f];
+  /* un système garde son nom (« Système de Londres : version accélérée »), pas celui de lichess (« Partie du pion dame : système de Londres ») */
+  if (f.sys) { const n = nomSys(L); return f.fr + (n ? " : " + n[0].toLowerCase() + n.slice(1) : ""); }
+  return s.fr + (L.vFr ? (s.j || " : ") + L.vFr : "");
+};
+const nomCourt = (L) => { const s = sousDe(L); return s.q ? s.q + (L.vFr ? (s.j || " : ") + L.vFr : "") : L.vFr ? maj(L.vFr) : "Ligne principale"; };
+const campFam = (f) => (/^(Défense|Contre-gambit)/.test(f.fr) || /^(Englund|Benko|Elephant|Latvian)/.test(f.en) ? "b" : "w");
+const campConseille = (L) => (campFam(FAM[L.f]) === "b" || /^(Défense|Contre-gambit)/.test(sousDe(L).fr) ? "b" : "w");
+function ligneDefaut() { const f = FAM.find((x) => x.en === "Four Knights Game" && x.lignes.length); return f ? f.lignes[0] : LIG.findIndex((L) => L.n); }
+function enfant(n, m) { if (n) for (const c of n.fils.values()) if (memeCoup(c.m, m)) return c; return null; }
+/* Nom de la position : la ligne nommée qui y finit, sinon la dernière ligne nommée avant */
+function nomNoeud(n) {
+  for (let x = n; x && x !== RACINE; x = x.parent) if (x.lignes.length) return LIG[x.lignes.includes(S.k) ? S.k : x.lignes[0]];
+  return null;
+}
+/* Ce vers quoi mène un coup : son nom, sinon les premières variantes nommées plus loin */
+function versTexte(c) {
+  if (c.lignes.length) return nomComplet(LIG[c.lignes[0]]);
+  const noms = [], file = [c];
+  let plus = false;
+  while (file.length) {
+    const n = file.shift();
+    if (n !== c && n.lignes.length) { if (noms.length < 3) noms.push(nomComplet(LIG[n.lignes[0]])); else { plus = true; break; } continue; }
+    for (const x of [...n.fils.values()].sort((a, b) => b.nb - a.nb)) file.push(x);
+  }
+  if (!noms.length) return "";
+  const parts = noms.map((t) => t.split(" : ")), tete = parts[0][0];
+  if (parts.length > 1 && parts.every((p) => p[0] === tete && p.length > 1)) return tete + " : " + parts.map((p) => p.slice(1).join(" : ")).join(", ") + (plus ? "…" : "");
+  return noms.join(" ; ") + (plus ? "…" : "");
+}
+
+/* Échiquier */
+const plateau = $("plateau"), casesEl = $("cases"), piecesEl = $("pieces"), flecheEl = $("fleche");
+const B = { pos: E.depart(), flip: false, dernier: null, sel: -1, cibles: new Map(), indice: -1, fleches: [], els: [], cEls: [], badge: null };
+const vueCase = (s) => (B.flip ? [7 - E.F(s), E.R(s)] : [E.F(s), 7 - E.R(s)]);
+function construire() {
+  let h = "";
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const f = B.flip ? 7 - x : x, r = B.flip ? y : 7 - y, s = r * 8 + f;
+    h += '<div class="sq ' + ((f + r) % 2 ? "cl" : "cf") + '" data-s="' + s + '">' + (y === 7 ? '<span class="co-l f">' + "abcdefgh"[f] + "</span>" : "") + (x === 0 ? '<span class="co-l r">' + (r + 1) + "</span>" : "") + "</div>";
+  }
+  casesEl.innerHTML = h;
+  B.cEls = [];
+  for (const c of casesEl.children) B.cEls[Number(c.dataset.s)] = c;
+}
+function placer(el, s) { const [x, y] = vueCase(s); el.style.transform = "translate(" + x * 100 + "%," + y * 100 + "%)"; }
+function sansTransition(el, fn) { el.classList.add("sans"); fn(); void el.offsetWidth; el.classList.remove("sans"); }
+function pieces() {
+  piecesEl.textContent = "";
+  B.els = Array(64).fill(null);
+  B.pos.b.forEach((p, s) => {
+    if (!p) return;
+    const el = document.createElement("div");
+    el.className = "pc " + (p === p.toUpperCase() ? "w" : "b");
+    el.innerHTML = svgPiece(p);
+    placer(el, s);
+    piecesEl.appendChild(el);
+    B.els[s] = el;
+  });
+}
+function animer(m, glisse) {
+  sonCoup(B.pos, m);
+  const el = B.els[m.de];
+  if (!el) return;
+  const pr = m.enPassant ? E.R(m.de) * 8 + E.F(m.a) : m.a;
+  if (B.els[pr]) { B.els[pr].remove(); B.els[pr] = null; }
+  if (glisse) sansTransition(el, () => placer(el, m.a)); else placer(el, m.a);
+  B.els[m.a] = el; B.els[m.de] = null;
+  if (m.roque) {
+    const rg = E.R(m.de) * 8, d = m.roque === "K" ? rg + 7 : rg, a = m.roque === "K" ? rg + 5 : rg + 3, t = B.els[d];
+    if (t) { placer(t, a); B.els[a] = t; B.els[d] = null; }
+  }
+  if (m.promo) el.innerHTML = svgPiece(m.promo);
+}
+function fleches() {
+  flecheEl.innerHTML = B.fleches.map(({ m, cls }) => {
+    const [ax, ay] = vueCase(m.de), [bx, by] = vueCase(m.a), x1 = ax + 0.5, y1 = ay + 0.5, x2 = bx + 0.5, y2 = by + 0.5;
+    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, px = -uy, py = ux, gros = cls !== "autre";
+    const s = gros ? 0.1 : 0.065, w = gros ? 0.27 : 0.2, h = gros ? 0.42 : 0.32;
+    const tx = x2 - ux * 0.1, ty = y2 - uy * 0.1, hx = tx - ux * h, hy = ty - uy * h, sx = x1 + ux * 0.2, sy = y1 + uy * 0.2;
+    const p = [[sx + px * s, sy + py * s], [hx + px * s, hy + py * s], [hx + px * w, hy + py * w], [tx, ty], [hx - px * w, hy - py * w], [hx - px * s, hy - py * s], [sx - px * s, sy - py * s]];
+    return '<polygon class="' + cls + '" points="' + p.map((q) => q[0].toFixed(3) + "," + q[1].toFixed(3)).join(" ") + '"/>';
+  }).join("");
+}
+/* Une seule flèche par coup, la plus importante gagne (ligne > moteur > suites), dessinée au-dessus */
+function poser(fl) {
+  const rang = { autre: 0, mot: 1, rep: 2 }, garde = [];
+  for (const f of fl) { const k = garde.findIndex((g) => memeCoup(g.m, f.m)); if (k < 0) garde.push(f); else if (rang[f.cls] > rang[garde[k].cls]) garde[k] = f; }
+  B.fleches = garde.sort((a, b) => rang[a.cls] - rang[b.cls]);
+}
+function marquer() {
+  for (const c of B.cEls) c.classList.remove("der", "sel", "cible", "prise", "indice");
+  if (B.dernier) { B.cEls[B.dernier.de].classList.add("der"); B.cEls[B.dernier.a].classList.add("der"); }
+  if (B.sel >= 0) {
+    B.cEls[B.sel].classList.add("sel");
+    for (const [a, m] of B.cibles) { B.cEls[a].classList.add("cible"); if (m.prise) B.cEls[a].classList.add("prise"); }
+  }
+  if (B.indice >= 0) B.cEls[B.indice].classList.add("indice");
+}
+function badgeRendre() {
+  const el = $("badge");
+  if (!B.badge) { el.hidden = true; return; }
+  el.innerHTML = pastille(B.badge.cat);
+  placer(el, B.badge.s);
+  el.hidden = false;
+}
+function montrer(p, f, d) {
+  B.pos = p; B.dernier = d; B.sel = -1; B.cibles = new Map(); B.fleches = [];
+  if (f !== B.flip || !B.cEls.length) { B.flip = f; construire(); }
+  pieces(); marquer(); fleches(); badgeRendre();
+}
+function eclair(s, cls) { const c = B.cEls[s]; if (!c) return; c.classList.remove("rouge", "juste"); void c.offsetWidth; c.classList.add(cls); setTimeout(() => c.classList.remove(cls), 900); }
+function choisir(s) { B.sel = s; B.cibles = new Map(); for (const m of E.legaux(B.pos)) if (m.de === s && (!B.cibles.has(m.a) || m.promo === "Q")) B.cibles.set(m.a, m); marquer(); }
+function lacher() { B.sel = -1; B.cibles = new Map(); marquer(); }
+const orient = () => { const L = LIG[S.k], c = S.camp === "deux" ? (L ? campConseille(L) : "w") : S.camp; return (c === "b") !== S.retourne; };
+
+/* Moteur (ia.js) : un Worker pour jouer, un autre pour analyser ; s'ils sont bloqués, le moteur tourne dans la page */
+function creerMoteur() {
+  let w = null, n = 0;
+  const att = new Map();
+  const local = (o) => { try { return !window.IA ? null : o.type === "niveau" ? window.IA.jouerNiveau(o) : o.type === "options" ? window.IA.options(Object.assign({}, o, { temps: Math.min(o.temps || 300, 220) })) : window.IA.chercher(Object.assign({}, o, { temps: Math.min(o.temps || 600, 450) })); } catch (e) { return null; } };
+  const abandonner = () => { if (w) try { w.terminate(); } catch (e) {} w = null; const fs = [...att.values()]; att.clear(); for (const f of fs) f(null); };
+  try {
+    w = new Worker("ia.js");
+    w.onmessage = (e) => { const f = e.data && att.get(e.data.id); if (f) { att.delete(e.data.id); f(e.data); } };
+    w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); abandonner(); };
+    const id0 = ++n, t0 = setTimeout(() => { if (att.delete(id0)) abandonner(); }, 3000);
+    att.set(id0, () => clearTimeout(t0));
+    w.postMessage({ id: id0, type: "ping" });
+  } catch (e) { w = null; }
+  return {
+    demander(o) {
+      return new Promise((res) => {
+        if (!w) { setTimeout(() => res(local(o)), 30); return; }
+        const id = ++n, t = setTimeout(() => { if (att.delete(id)) { abandonner(); res(local(o)); } }, (o.temps || 600) * (o.n || 1) + 5000);
+        att.set(id, (r) => { clearTimeout(t); res(r && !r.erreur ? r : local(o)); });
+        try { w.postMessage(Object.assign({ id }, o)); } catch (e) { att.delete(id); clearTimeout(t); abandonner(); res(local(o)); }
+      });
+    },
+  };
+}
+const MJ = creerMoteur(), MA = creerMoteur();
+/* Analyse d'une position (3 meilleurs coups, score du camp au trait), en mémoire ; la dernière demandée passe en premier */
+const ANA = new Map(), ANA_OK = new Map(), FILE = [];
+let occupe = false;
+function analyser(pos) {
+  const k = E.cle(pos);
+  if (ANA.has(k)) return ANA.get(k);
+  let p;
+  if (!E.legaux(pos).length) { const r = { opts: [], fin: E.enEchec(pos, pos.trait === "w") ? "mat" : "pat" }; ANA_OK.set(k, r); p = Promise.resolve(r); }
+  else p = new Promise((res) => {
+    FILE.unshift(async () => {
+      let opts = [];
+      try { const r = await MA.demander({ type: "options", n: 3, pos, historique: [], demi: 0, temps: 300 }); if (r && Array.isArray(r.options)) opts = r.options.map((o) => ({ m: versCoup(pos, o.coup), score: Number(o.score) || 0, pv: Array.isArray(o.pv) ? o.pv : [] })).filter((o) => o.m); } catch (e) {}
+      const v = { opts };
+      ANA_OK.set(k, v); res(v);
+    });
+    pomper();
+  });
+  ANA.set(k, p);
+  return p;
+}
+function pomper() { if (occupe || !FILE.length) return; occupe = true; const t = FILE.shift(); t().catch(() => {}).finally(() => { occupe = false; pomper(); }); }
+const anaPret = (pos) => ANA_OK.get(E.cle(pos)) || null;
+function texteEval(s, trait) {
+  const w = trait === "w" ? s : -s, a = Math.abs(w);
+  if (a >= MAT - 500) { const k = Math.max(1, Math.ceil((MAT - a) / 2)); return "mat en " + k + " pour les " + (w > 0 ? "Blancs" : "Noirs"); }
+  return (w >= 0 ? "+" : "−") + (a / 100).toFixed(1).replace(".", ",");
+}
+function pvTexte(p, i, pv) {
+  const out = [];
+  for (let k = 0; k < Math.min(pv.length, 6); k++) { const m = versCoup(p, pv[k]); if (!m) break; out.push(E.fr(E.san(p, m))); p = E.jouer(p, m); }
+  return texteSuite(out, i);
+}
+
+/* Jugement d'un coup, façon chess.com : chances de gain perdues (0 à 100) et sacrifice de pièce pour « brillant » */
+const VS = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const vs = (p) => VS[p.toLowerCase()];
+function seeSuite(b, s, blanc) {
+  const att = EX.attaquants(b, s, blanc);
+  if (!att.length) return 0;
+  let x = att[0];
+  for (const y of att) if (vs(b[y]) < vs(b[x])) x = y;
+  const nb = b.slice(); nb[s] = b[x]; nb[x] = null;
+  if (vs(b[x]) === 100 && EX.attaquants(nb, s, !blanc).length) return 0;
+  return Math.max(0, vs(b[s]) - seeSuite(nb, s, !blanc));
+}
+/* Matériel que l'adversaire peut gagner juste après le coup, moins ce que le coup a pris : 2 ou plus = pièce sacrifiée */
+function sacrifice(c) {
+  const np = c.apres, w = c.avant.trait === "w", legal = E.legaux(np), vus = new Set();
+  let gain = 0;
+  for (const m of legal) {
+    if (!m.prise || m.enPassant || vus.has(m.a)) continue;
+    vus.add(m.a);
+    const p = np.b[m.a];
+    if (!p || /[pk]/i.test(p)) continue;
+    let x = m;
+    for (const y of legal) if (y.a === m.a && y.prise && vs(y.piece) < vs(x.piece)) x = y;
+    const nb = np.b.slice(); nb[m.a] = nb[x.de]; nb[x.de] = null;
+    gain = Math.max(gain, vs(p) - seeSuite(nb, m.a, w));
+  }
+  return gain - (c.m.prise ? vs(c.m.prise) : 0);
+}
+function classer(c, a, b) {
+  if (!a || !a.opts.length) return null;
+  const best = a.opts[0], idx = a.opts.findIndex((o) => memeCoup(o.m, c.m));
+  let sJ;
+  if (idx >= 0) sJ = a.opts[idx].score;
+  else if (b && b.fin) sJ = b.fin === "mat" ? MAT : 0;
+  else if (b && b.opts.length) sJ = -b.opts[0].score;
+  else return null;
+  const wB = wp(best.score), wJ = wp(sJ), L = idx === 0 ? 0 : Math.max(0, wB - wJ), w = c.avant.trait === "w";
+  let cat = L < 0.5 ? "meilleur" : L < 2 ? "excellent" : L < 5 ? "bon" : L < 10 ? "imprecision" : L < 20 ? "erreur" : "gaffe";
+  const nLeg = E.legaux(c.avant).length;
+  if (L < 2 && nLeg > 1 && wJ >= 50 && wB < 97 && sacrifice(c) >= 2) cat = "brillant";
+  else if (idx === 0 && nLeg > 1 && a.opts.length > 1) {
+    const w2 = wp(a.opts[1].score), recap = c.prec && c.prec.prise && c.prec.a === c.m.a;
+    const gagne = c.m.prise && vs(c.m.prise) - seeSuite(c.apres.b, c.m.a, !w) >= 1;
+    if (wB - w2 >= 10 && w2 < 90 && !recap && !gagne && !E.enEchec(c.avant, w)) cat = "tresbon";
+  }
+  const acc = cat === "brillant" || cat === "tresbon" || cat === "meilleur" ? 100 : Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * L) - 3.1669));
+  return { cat, L, acc, mieux: idx === 0 || cat === "meilleur" ? null : best.m };
+}
+function jugerCoup(c, fini) {
+  if (c.j !== undefined || c.jAtt) return;
+  if (c.livre) { c.j = { cat: "livre", L: 0, acc: 100, mieux: null }; return; }
+  c.jAtt = true;
+  Promise.all([analyser(c.avant), analyser(c.apres)]).then(([a, b]) => { c.jAtt = false; c.j = classer(c, a, b); if (fini) fini(); });
+}
+function verdict(c) {
+  if (c.livre) return "théorique" + (c.transpo ? " (par transposition)" : "") + ".";
+  if (c.jAtt) return "l'ordinateur juge ce coup…";
+  const j = c.j;
+  if (!j) return "";
+  const mieux = j.mieux ? numero(c.i) + E.fr(E.san(c.avant, j.mieux)) : "";
+  return {
+    brillant: "brillant ! Un sacrifice qui marche.", tresbon: "très bon coup ! C'était le seul bon coup.", meilleur: "le meilleur coup.",
+    excellent: "excellent, presque aussi fort que " + mieux + ".", bon: "bon coup ; le meilleur était " + mieux + ".",
+    imprecision: "imprécision, mieux valait " + mieux + ".", erreur: "erreur, il fallait " + mieux + ".", gaffe: "gaffe ! Il fallait " + mieux + ".",
+  }[j.cat] || "";
+}
+
+/* Un coup joué : position avant/après, nœud de l'arbre (ou null hors du livre), jugement */
+const recN = (n, i) => ({ m: n.m, avant: n.parent.pos, apres: n.pos, n, fr: frN(n), livre: true, i, joue: false, prec: null });
+const rec = (avant, m, n, i, prec) => ({ m, avant, apres: n ? n.pos : E.jouer(avant, m), n, fr: n ? frN(n) : E.fr(E.san(avant, m)), livre: !!n, i, joue: true, prec: prec ? prec.m : null });
+function transpo(c) { if (c.n) return; const t = PARPOS.get(E.cle(c.apres)); if (t) { c.n = t; c.transpo = true; c.livre = true; } }
+const vueDe = (i) => (S.camp === "deux" ? (i % 2 === 0 ? "w" : "b") : S.camp);
+function explique(c, cs) { try { return EX.expliquer(c.avant, c.m, cs[c.i - 1] ? cs[c.i - 1].m : null, vueDe(c.i), c.i, cs[c.i + 1] ? cs[c.i + 1].m : null) || ""; } catch (e) { return ""; } }
+const campTexte = () => (S.camp === "deux" ? "les deux camps" : S.camp === "w" ? "avec les Blancs" : "avec les Noirs");
+
+/* Panneau : entraîneur, boutons, feuille de partie */
+let coachTxt = "";
+function coach(o) {
+  $("c-tag").textContent = o.tag || "";
+  const r = $("c-ret");
+  r.className = "ret" + (o.retCls ? " " + o.retCls : "");
+  r.innerHTML = o.ret ? (o.cat ? pastille(o.cat) : "") + "<span>" + esc(o.ret) + "</span>" : "";
+  $("c-adv").innerHTML = o.adv ? (o.advCat ? pastille(o.advCat) : "") + "<span>" + esc(o.adv) + "</span>" : "";
+  $("c-cons").textContent = o.cons || "";
+  $("c-pq").textContent = o.pq || "";
+  coachTxt = [o.ret, o.adv, o.cons, o.pq].filter(Boolean).map((t) => (/[.!?:…]$/.test(t) ? t : t + ".")).join(" ");
+}
+function montrerBoutons(ids) { for (const b of $("actions").children) b.hidden = !ids.includes(b.dataset.a); }
+function feuilleRendre(o) {
+  const cs = o.coups, box = $("feuille"), rangs = Math.ceil(cs.length / 2);
+  if (!cs.length) { box.className = "fe feuille"; box.innerHTML = '<p class="leg-f">' + esc(o.vide || "Aucun coup joué pour l'instant.") + "</p>"; return; }
+  const cell = (k) => {
+    if (k >= cs.length) return '<span class="m"></span>';
+    const c = cs[k];
+    const cls = "m" + (k === o.cur - 1 ? " ici" : "") + (k >= o.cur ? " futur" : "") + (o.rates && o.rates.has(k) ? " rate" : "") + (o.hors && c.joue && !c.livre ? " hors" : "");
+    const b = c.joue && c.j && c.j.cat && (c.j.cat !== "livre" || o.livres) ? pastille(c.j.cat, "pt") : c.jAtt ? '<i class="jb pt att" aria-hidden="true"></i>' : "";
+    return o.clic ? '<button type="button" class="' + cls + '" data-i="' + k + '">' + esc(c.fr) + b + "</button>" : '<span class="' + cls + '">' + esc(c.fr) + b + "</span>";
+  };
+  let h = "<ol>";
+  for (let r = 0; r < rangs; r++) h += '<li><span class="nb">' + (r + 1) + ".</span>" + cell(2 * r) + cell(2 * r + 1) + "</li>";
+  h += "</ol>" + (o.prec ? '<p class="prec">' + esc(o.prec) + "</p>" : "") + (o.legende ? '<p class="leg-f">' + esc(o.legende) + "</p>" : "");
+  box.className = "fe feuille" + (rangs > 10 ? " longue" : "");
+  box.innerHTML = h;
+  if (rangs > 10) { const ol = box.querySelector("ol"), ici = box.querySelector(".ici"); if (ol) ol.scrollTop = ici ? Math.max(0, ici.parentElement.offsetTop - ol.clientHeight / 2) : ol.scrollHeight; }
+}
+function suRendre(h) { $("su").innerHTML = h || ""; }
+
+/* Fiche de la variante choisie */
+function ficheRendre() {
+  const L = LIG[S.k];
+  if (S.mode === "quiz") {
+    $("f-fam").textContent = "Quiz";
+    $("f-nom").textContent = PREF.portee === "famille" && L ? "Les variantes : " + FAM[L.f].fr : "Reconnais l'ouverture";
+    $("f-idee").textContent = "Les coups se jouent sur l'échiquier : trouve le bon nom parmi quatre.";
+    $("f-coups").textContent = "";
+    $("f-fav").hidden = true;
+    if (V.vue === "jeu") fil(PREF.portee === "famille" && L ? filFam(FAM[L.f], "Quiz") : [["Accueil", "#accueil"], ["Quiz des ouvertures"]]);
+    return;
+  }
+  if (!L) return;
+  const f = FAM[L.f], s = sousDe(L);
+  $("f-fam").textContent = f.sys ? f.fr + ", " + L.eco : (L.vFr ? s.fr : NOM_GROUPE[f.g]) + ", " + L.eco + (campConseille(L) === "b" ? ", une ouverture des Noirs" : "");
+  $("f-nom").textContent = f.sys ? nomLigne(L) : L.vFr ? maj(L.vFr) : s.fr;
+  $("f-idee").textContent = L.idee || f.idee || "";
+  $("f-coups").textContent = texteLigne(L);
+  if (V.vue === "jeu") fil(filFam(f, nomLigne(L)));
+  const fv = estFav(L.id);
+  $("f-fav").hidden = false;
+  $("f-fav").setAttribute("aria-pressed", String(fv));
+  $("f-fav").setAttribute("aria-label", fv ? "Retirer cette variante des favoris" : "Ajouter cette variante aux favoris");
+}
+function reglagesRendre() {
+  for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode));
+  for (const b of document.querySelectorAll("[data-camp]")) b.setAttribute("aria-pressed", String(b.dataset.camp === S.camp));
+  for (const b of document.querySelectorAll("[data-niv]")) b.setAttribute("aria-pressed", String(b.dataset.niv === PREF.niveau));
+  for (const b of document.querySelectorAll("[data-portee]")) b.setAttribute("aria-pressed", String(b.dataset.portee === PREF.portee));
+  $("b-d-moteur").setAttribute("aria-pressed", String(PREF.moteur));
+  $("r-camp").hidden = S.mode === "quiz";
+  $("r-niveau").hidden = S.mode !== "jouer";
+  $("r-quiz").hidden = S.mode !== "quiz";
+}
+function choisirLigne(k, o = {}) {
+  const L = LIG[k];
+  if (!L || !L.n) return;
+  const autre = k !== S.k;
+  S.k = k; PREF.id = L.id;
+  if (o.camp && CAMPS.includes(o.camp)) S.camp = o.camp; else if (S.camp !== "deux" && autre) S.camp = campConseille(L);
+  if (o.mode) S.mode = o.mode; else if (S.mode === "quiz") S.mode = "decouvrir";
+  S.retourne = false; S.revue = !!o.revue;
+  PREF.camp = S.camp; PREF.mode = S.mode; prefs();
+  try { history.replaceState(null, "", "#o-" + L.id); } catch (e) {}
+  ficheRendre(); reglagesRendre(); lancerMode(o.cur, o.coups); autresRendre();
+  for (const b of document.querySelectorAll(".ln")) b.classList.toggle("cur", Number(b.dataset.k) === S.k);
+  if (o.voir) voirJeu();
+}
+function lancerMode(cur, ms) {
+  taire(); T.jeton++; J.jeton++; Q.jeton++; T.attente = false; J.attente = false;
+  B.badge = null; B.indice = -1; B.fleches = [];
+  if (S.mode === "decouvrir") dLancer(cur, ms); else if (S.mode === "jouer") jLancer(); else if (S.mode === "quiz") qNouvelle(); else tLancer();
+}
+function rendreMode() { if (S.mode === "decouvrir") dRendre(); else if (S.mode === "jouer") jRendre(); else if (S.mode === "quiz") qRendre(); else tRendre(); }
+function changerMode(m) { if (!MODES.includes(m)) return; S.mode = m; PREF.mode = m; prefs(); reglagesRendre(); ficheRendre(); lancerMode(); autresRendre(); }
+function changerCamp(c) {
+  if (!CAMPS.includes(c)) return;
+  S.camp = c; PREF.camp = c; prefs(); reglagesRendre();
+  if (S.mode === "decouvrir") { montrer(dPos(), orient(), D.cur ? D.coups[D.cur - 1].m : null); dRendre(); } else lancerMode();
+}
+const voirJeu = () => { const r = $("jeu").getBoundingClientRect(); if (r.top < -40 || r.top > innerHeight * 0.6) $("jeu").scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" }); };
+
+/* Découvrir : la ligne coup par coup, chaque coup expliqué ; n'importe quel coup pour les deux camps */
+const D = { coups: [], cur: 0 };
+const dPos = () => (D.cur ? D.coups[D.cur - 1].apres : E.depart());
+const dNoeud = () => (D.cur ? D.coups[D.cur - 1].n : RACINE);
+function dLancer(cur, ms) {
+  if (Array.isArray(ms) && ms.length) {
+    /* les coups d'une de tes parties (page « Mes parties ») au lieu de ceux de la ligne */
+    D.coups = [];
+    let pos = E.depart(), n = RACINE;
+    for (const m of ms) { const c = Object.assign(rec(pos, m, enfant(n, m), D.coups.length, D.coups[D.coups.length - 1]), { joue: false }); transpo(c); D.coups.push(c); pos = c.apres; n = c.n; }
+  } else D.coups = noeudsDe(LIG[S.k]).map(recN);
+  D.cur = Number.isInteger(cur) ? Math.max(0, Math.min(cur, D.coups.length)) : D.coups.length;
+  montrer(dPos(), orient(), D.cur ? D.coups[D.cur - 1].m : null);
+  dRendre();
+}
+function dEcart() { const ns = noeudsDe(LIG[S.k]); let j = 0; while (j < D.coups.length && j < ns.length && D.coups[j].n === ns[j] && !D.coups[j].transpo) j++; return j; }
+function dSuivantLigne() { const ns = noeudsDe(LIG[S.k]); return D.cur < ns.length && dEcart() >= D.cur ? ns[D.cur] : null; }
+function dAller(k) {
+  k = Math.max(0, Math.min(k, D.coups.length));
+  if (k === D.cur) return;
+  lacher();
+  if (k === D.cur + 1) { const c = D.coups[D.cur]; D.cur = k; animer(c.m, false); B.pos = c.apres; B.dernier = c.m; }
+  else { D.cur = k; montrer(dPos(), orient(), D.cur ? D.coups[D.cur - 1].m : null); }
+  dRendre(); dire(coachTxt);
+}
+function dJouer(m, glisse) {
+  const suiv = D.coups[D.cur];
+  if (suiv && memeCoup(suiv.m, m)) { D.cur++; animer(m, glisse); B.pos = suiv.apres; B.dernier = m; dRendre(); dire(coachTxt); return; }
+  const c = rec(dPos(), m, enfant(dNoeud(), m), D.cur, D.coups[D.cur - 1]);
+  transpo(c);
+  D.coups = D.coups.slice(0, D.cur); D.coups.push(c); D.cur++;
+  animer(m, glisse); B.pos = c.apres; B.dernier = m;
+  jugerCoup(c, () => { if (S.mode === "decouvrir" && D.coups.includes(c)) dRendre(); });
+  dRendre(); dire(coachTxt);
+}
+/* Suites connues : les coups de l'arbre, puis ceux qui rejoignent une position connue par un autre ordre de coups */
+function nomPos(t) { for (let x = t; x && x !== RACINE; x = x.parent) if (x.lignes.length) return nomComplet(LIG[x.lignes[0]]); return ""; }
+function suitesHTML(pos, n, i, legal) {
+  const cur = n ? nomPos(n) : "", tete = cur.split(" : ")[0];
+  const court = (t) => t.split(" ; ").map((p) => (tete && p.startsWith(tete + " : ") ? maj(p.slice(tete.length + 3)) : p)).join(" ; ");
+  const items = n ? [...n.fils.values()].sort((x, y) => y.nb - x.nb).map((x) => ({ at: 'data-coup="' + esc(x.san) + '"', k: frN(x), nom: court(versTexte(x)), b: pluriel(x.nb, "variante", "variantes") })) : [];
+  const tr = [];
+  for (const m of legal) {
+    if (n && enfant(n, m)) continue;
+    const t = PARPOS.get(E.cle(E.jouer(pos, m)));
+    if (t && t !== n && t !== RACINE) tr.push({ m, t });
+  }
+  const nomTr = (t) => { const v = nomPos(t); return v && v !== cur ? v : versTexte(t) || v; };
+  tr.sort((x, y) => y.t.nb - x.t.nb).slice(0, 8).forEach(({ m, t }) => items.push({ at: 'data-tr="' + m.de + "-" + m.a + "-" + (m.promo || "") + '"', k: E.fr(E.san(pos, m)), nom: court(nomTr(t)) || "Position connue", b: "par transposition" + (t.nb ? ", " + pluriel(t.nb, "variante", "variantes") : "") }));
+  if (!items.length) return n ? '<section><p class="vide">Aucune suite connue après ce coup : c\'est la fin de la théorie répertoriée. Joue la suite toi-même, ou passe en mode Jouer.</p></section>' : "";
+  return "<section><h3>" + (n ? "Suites connues (" + items.length + ")" : "Pour revenir dans la théorie") + "</h3><ul>" + items.map((x) => '<li><button type="button" class="suite" ' + x.at + '><span class="k">' + esc(numero(i) + x.k) + "</span><span>" + esc(x.nom || "Suite de la ligne") + '</span><span class="b">' + esc(x.b) + "</span></button></li>").join("") + "</ul></section>";
+}
+function optionsHTML(pos, i, a) {
+  const h = "<section><h3>Meilleurs coups de l'ordinateur (" + (pos.trait === "w" ? "Blancs" : "Noirs") + " au trait)</h3>";
+  if (!a) return h + '<p class="vide">L\'ordinateur cherche…</p></section>';
+  if (!a.opts.length) return h + '<p class="vide">Pas de réponse de l\'ordinateur pour cette position.</p></section>';
+  return h + "<ul>" + a.opts.map((o, k) => '<li><button type="button" class="suite" data-opt="' + k + '"><span class="k">' + esc(numero(i) + E.fr(E.san(pos, o.m))) + '</span><span>' + esc(texteEval(o.score, pos.trait)) + '</span>' + (k === 0 ? '<span class="b">le meilleur</span>' : "") + '<span class="c">' + esc(pvTexte(pos, i, o.pv)) + "</span></button></li>").join("") + '</ul><p class="petit">+ = avantage des Blancs, − = avantage des Noirs, en pions.</p></section>';
+}
+function dRendre() {
+  const L = LIG[S.k], pos = dPos(), n = dNoeud(), c = D.coups[D.cur - 1], legal = E.legaux(pos), ns = noeudsDe(L);
+  const o = { tag: "Découvrir : avance coup par coup, ou joue n'importe quel coup, pour les deux camps" };
+  if (!c) { o.cons = "Position de départ"; o.pq = "Appuie sur Suivant pour voir la ligne coup par coup, ou joue un premier coup sur l'échiquier."; }
+  else {
+    o.ret = numero(c.i) + c.fr + (c.joue ? " : " + verdict(c) : "");
+    if (c.joue && c.j && c.j.cat) o.cat = c.j.cat;
+    const nm = n ? nomNoeud(n) : null;
+    o.cons = !legal.length ? (E.enEchec(pos, pos.trait === "w") ? "Échec et mat" : "Pat") : nm ? nomComplet(nm) : n ? "" : "Hors du livre";
+    const pq = [explique(c, D.coups)];
+    if (!n) pq.push("Tu as quitté la théorie connue." + (PREF.moteur ? "" : " Active « Meilleurs coups » pour voir ce que propose l'ordinateur."));
+    o.pq = pq.filter(Boolean).join("\n");
+  }
+  coach(o);
+  const fl = [], a = PREF.moteur && legal.length ? anaPret(pos) : null;
+  if (n && legal.length) [...n.fils.values()].sort((x, y) => y.nb - x.nb).slice(0, 5).forEach((x) => fl.push({ m: x.m, cls: "autre" }));
+  if (a && a.opts[0]) fl.push({ m: a.opts[0].m, cls: "mot" });
+  const sl = dSuivantLigne();
+  if (sl) fl.push({ m: sl.m, cls: "rep" });
+  poser(fl);
+  B.badge = c && c.joue && c.j && c.j.cat ? { s: c.m.a, cat: c.j.cat } : null;
+  fleches(); marquer(); badgeRendre();
+  if (PREF.moteur && legal.length && !a) { const k = E.cle(pos); analyser(pos).then(() => { if (S.mode === "decouvrir" && E.cle(dPos()) === k) dRendre(); }); }
+  const change = D.coups.length !== ns.length || dEcart() < ns.length;
+  montrerBoutons(["d-debut", "d-prec", "d-suiv", "d-fin", "d-moteur", "flip"].concat(change ? ["d-ligne"] : []));
+  $("b-d-debut").disabled = $("b-d-prec").disabled = D.cur === 0;
+  $("b-d-suiv").disabled = $("b-d-fin").disabled = D.cur >= D.coups.length;
+  const hors = D.coups.some((x) => x.joue);
+  feuilleRendre({ coups: D.coups, cur: D.cur, clic: true, hors: true, livres: true, vide: "Position de départ.", legende: hors ? "En bleu : les coups que tu as joués hors de la ligne. Touche un coup pour y revenir." : "Touche un coup pour y revenir." });
+  let h = "";
+  if (legal.length) h += mesCoupsHTML(pos, n, D.cur, legal) + suitesHTML(pos, n, D.cur, legal);
+  if (legal.length && PREF.moteur) h += optionsHTML(pos, D.cur, a);
+  suRendre(h);
+}
+
+/* Apprendre / Réviser : rejouer la ligne, tes coups (ou ceux des deux camps), l'adversaire répond tout seul */
+const T = { recs: [], i: 0, err: 0, aide: false, fini: false, attente: false, jeton: 0, montre: false, essai: null, moi: null, adv: null, rates: new Set(), note: "" };
+const joueurT = (i) => S.camp === "deux" || (i % 2 === 0) === (S.camp === "w");
+function tLancer() {
+  T.recs = noeudsDe(LIG[S.k]).map(recN);
+  Object.assign(T, { i: 0, err: 0, aide: false, fini: false, attente: false, montre: false, essai: null, moi: null, adv: null, rates: new Set(), note: "" });
+  T.jeton++;
+  montrer(E.depart(), orient(), null);
+  tSuite();
+}
+function tSuite() {
+  if (T.i >= T.recs.length) { tFin(); return; }
+  if (joueurT(T.i)) { T.attente = false; tRendre(); dire(coachTxt); return; }
+  T.attente = true; tRendre();
+  const jt = T.jeton;
+  setTimeout(() => {
+    if (jt !== T.jeton) return;
+    const c = T.recs[T.i];
+    animer(c.m, false); B.pos = c.apres; B.dernier = c.m; T.adv = c; T.i++;
+    tSuite();
+  }, T.i === 0 ? 450 : 700);
+}
+function tEssai(m, glisse) {
+  const c = T.recs[T.i];
+  if (memeCoup(m, c.m)) {
+    animer(m, glisse); B.pos = c.apres; B.dernier = m; eclair(m.a, "juste");
+    T.moi = c; T.adv = null; T.essai = null; T.montre = false; B.indice = -1; T.i++;
+    tSuite();
+    return;
+  }
+  T.err++; T.rates.add(T.i);
+  const e = rec(B.pos, m, enfant(c.n.parent, m), T.i, T.recs[T.i - 1]);
+  transpo(e);
+  T.essai = e; T.moi = null;
+  if (S.mode === "reviser") T.montre = true;
+  pieces(); eclair(m.a, "rouge"); son("erreur");
+  jugerCoup(e, () => { if (T.essai === e && (S.mode === "apprendre" || S.mode === "reviser")) tRendre(); });
+  tRendre(); dire(coachTxt);
+}
+function noter(L, parfait, err) {
+  const e = Object.assign({ b: 0, du: jour(), n: 0, e: 0 }, prog.lignes[L.id] || {});
+  if (parfait) { e.b = Math.min(5, e.b + 1); e.du = dansJours(INTER[e.b]); }
+  else if (err <= 2) { e.b = Math.max(1, e.b - 1); e.du = dansJours(1); }
+  else { e.b = 0; e.du = jour(); }
+  e.n++; e.e += err; e.t = Date.now(); e.c = S.camp;
+  prog.lignes[L.id] = e; enregistrer();
+  const j = ecart(e.du);
+  return (parfait ? "Sans faute ! " : err === 0 ? "Avec de l'aide. " : err === 1 ? "Une erreur. " : err + " erreurs. ") + (j <= 0 ? "Rejoue-la encore aujourd'hui." : "Elle revient " + quand(j) + ".");
+}
+function tFin() {
+  T.fini = true; T.attente = false;
+  const L = LIG[S.k];
+  if (S.mode === "reviser") T.note = noter(L, T.err === 0 && !T.aide, T.err);
+  else if (!prog.lignes[L.id]) { prog.lignes[L.id] = { b: 1, du: dansJours(INTER[1]), n: 0, e: 0, t: Date.now(), c: S.camp }; enregistrer(); T.note = "Variante ajoutée à tes révisions : elle revient demain."; }
+  else T.note = "";
+  tRendre(); ctaRendre(); menuMaj(); dire(coachTxt);
+}
+function tRendre() {
+  const L = LIG[S.k], rev = S.mode === "reviser", i = T.i, c = T.recs[i];
+  const o = { tag: (rev ? "Réviser de mémoire" : "Apprendre") + ", " + campTexte() };
+  if (T.essai) {
+    const e = T.essai;
+    o.ret = e.livre ? numero(e.i) + e.fr + " est aussi de la théorie" + (e.n ? " (" + versTexte(e.n) + ")" : "") + ", mais ce n'est pas le coup de cette ligne." : numero(e.i) + e.fr + " n'est pas le coup de la ligne. " + (e.jAtt ? "L'ordinateur juge ce coup…" : e.j ? "Pour l'ordinateur : " + verdict(e) : "");
+    o.retCls = "non";
+    if (e.j && e.j.cat) o.cat = e.j.cat;
+  } else if (T.moi) { o.ret = "Juste : " + numero(T.moi.i) + T.moi.fr + "."; o.retCls = "ok"; }
+  if (T.adv) o.adv = (T.adv.i % 2 === 0 ? "Les Blancs jouent " : "Les Noirs jouent ") + numero(T.adv.i) + T.adv.fr + ". " + explique(T.adv, T.recs);
+  if (T.fini) {
+    o.cons = "Variante terminée !";
+    const id = L.idee || FAM[L.f].idee;
+    o.pq = [T.note, id ? "L'idée : " + ideeTxt(id) : "", rev ? "" : "Rejoue-la de mémoire pour la retenir, ou joue la suite contre l'ordinateur."].filter(Boolean).join("\n");
+  } else if (T.attente) { o.cons = "L'adversaire joue…"; }
+  else {
+    const voit = !rev || T.montre;
+    o.cons = voit ? "Joue " + numero(i) + c.fr : "À toi : quel est le coup " + (Math.floor(i / 2) + 1) + (i % 2 ? " des Noirs ?" : " des Blancs ?");
+    o.pq = voit ? explique(c, T.recs) : "";
+  }
+  coach(o);
+  poser(!T.fini && !T.attente && c && (!rev || T.montre) ? [{ m: c.m, cls: "rep" }] : []);
+  B.badge = null;
+  fleches(); marquer(); badgeRendre();
+  const ids = ["t-recommencer", "flip"];
+  if (!T.fini) { if (rev) ids.push("t-indice", "t-voir"); if (T.essai) ids.push("t-explorer"); }
+  else { if (!rev) ids.push("t-reviser"); ids.push("t-jouer", "t-suivante"); }
+  montrerBoutons(ids);
+  const nd = dues().filter((x) => x.k !== S.k).length;
+  $("b-t-suivante").textContent = S.revue && nd ? "Révision suivante (" + nd + ")" : "Variante suivante";
+  feuilleRendre({ coups: rev ? T.recs.slice(0, T.i) : T.recs, cur: T.i, rates: T.rates, vide: rev ? "Les coups apparaîtront ici au fur et à mesure." : "" });
+  suRendre("");
+}
+function suivante() {
+  if (S.revue) { const d = dues().filter((x) => x.k !== S.k); if (d.length) { choisirLigne(d[0].k, { mode: "reviser", camp: prog.lignes[d[0].id].c, revue: true }); return; } }
+  const f = FAM[LIG[S.k].f], j = f.lignes.indexOf(S.k), k = f.lignes[(j + 1) % f.lignes.length];
+  choisirLigne(k, { mode: S.mode, camp: S.camp });
+}
+
+/* Jouer : la partie continue depuis la fin de la ligne contre l'ordinateur ; chaque coup est jugé */
+const J = { coups: [], depart: 0, fini: false, res: null, attente: false, jeton: 0, conseil: "", conseilM: null };
+const RAISONS = { mat: "échec et mat", pat: "pat", cinquante: "règle des 50 coups", repetition: "position répétée trois fois", materiel: "plus assez de pièces pour mater", abandon: "abandon" };
+const jPos = () => (J.coups.length ? J.coups[J.coups.length - 1].apres : E.depart());
+const jNoeud = () => (J.coups.length ? J.coups[J.coups.length - 1].n : RACINE);
+const aMoiJ = () => S.camp === "deux" || jPos().trait === S.camp;
+function jLancer() {
+  J.coups = noeudsDe(LIG[S.k]).map(recN);
+  Object.assign(J, { depart: J.coups.length, fini: false, res: null, attente: false, conseil: "", conseilM: null });
+  J.jeton++;
+  const d = J.coups[J.coups.length - 1];
+  montrer(jPos(), orient(), d ? d.m : null);
+  jRendre(); jSuite();
+}
+function jDemi() { let d = 0; for (let q = J.coups.length - 1; q >= 0; q--) { const m = J.coups[q].m; if (m.piece.toUpperCase() === "P" || m.prise) break; d++; } return d; }
+function jFinDetect() {
+  const pos = jPos();
+  if (!E.legaux(pos).length) return E.enEchec(pos, pos.trait === "w") ? { k: pos.trait === "w" ? "b" : "w", r: "mat" } : { k: "n", r: "pat" };
+  if (jDemi() >= 100) return { k: "n", r: "cinquante" };
+  const cle = E.cle(pos);
+  let rep = 1;
+  for (const c of J.coups) if (E.cle(c.avant) === cle) rep++;
+  if (rep >= 3) return { k: "n", r: "repetition" };
+  const reste = pos.b.filter((p) => p && !/[kK]/.test(p));
+  if (!reste.length || (reste.length === 1 && /[nbNB]/.test(reste[0]))) return { k: "n", r: "materiel" };
+  return null;
+}
+function jSuite() {
+  if (J.fini) return;
+  const fin = jFinDetect();
+  if (fin) { J.fini = true; J.res = fin; jRendre(); dire(coachTxt); setTimeout(() => son("fin"), 260); return; }
+  analyser(jPos());
+  if (!aMoiJ()) jOrdi();
+}
+/* L'ordinateur suit la théorie tant qu'il y en a (au hasard, pondéré par le nombre de variantes), puis le moteur */
+function coupLivre(n) {
+  if (!n || !n.fils.size) return null;
+  const fs = [...n.fils.values()];
+  let r = Math.random() * fs.reduce((t, c) => t + c.nb + 1, 0);
+  for (const c of fs) { r -= c.nb + 1; if (r <= 0) return c; }
+  return fs[0];
+}
+async function jOrdi() {
+  if (J.fini) return;
+  const jt = ++J.jeton, pos = jPos(), lv = coupLivre(jNoeud());
+  J.attente = true; J.conseil = ""; J.conseilM = null; jRendre();
+  await attendre(lv ? 550 : 200);
+  if (jt !== J.jeton) return;
+  let m = lv ? lv.m : null;
+  if (!m) {
+    const o = { pos, historique: J.coups.map((c) => c.avant), demi: jDemi() };
+    const r = PREF.niveau === "fort" ? await MJ.demander(Object.assign({ temps: 650 }, o)) : await MJ.demander(Object.assign({ type: "niveau", niveau: PREF.niveau }, o));
+    if (jt !== J.jeton) return;
+    m = versCoup(pos, r && r.coup) || E.legaux(pos)[0];
+  }
+  J.attente = false;
+  jAjouter(m, false, "ordi");
+}
+function jAjouter(m, glisse, par) {
+  const i = J.coups.length, c = rec(jPos(), m, enfant(jNoeud(), m), i, J.coups[i - 1]);
+  transpo(c);
+  c.par = par;
+  J.coups.push(c); J.conseil = ""; J.conseilM = null;
+  lacher(); animer(m, glisse); B.pos = c.apres; B.dernier = m;
+  jugerCoup(c, () => { if (S.mode === "jouer" && J.coups.includes(c)) jRendre(); });
+  jRendre();
+  if (par === "ordi" || S.camp === "deux") dire(numero(c.i) + c.fr);
+  jSuite();
+}
+function jAnnuler() {
+  J.jeton++; J.attente = false;
+  let k = J.coups.length;
+  while (k > J.depart && J.coups[k - 1].par !== "moi") k--;
+  if (k <= J.depart) { jRendre(); return; }
+  J.coups.length = k - 1;
+  Object.assign(J, { fini: false, res: null, conseil: "", conseilM: null });
+  const d = J.coups[J.coups.length - 1];
+  montrer(jPos(), orient(), d ? d.m : null);
+  jRendre(); jSuite();
+}
+function jConseil() {
+  const pos = jPos(), i = J.coups.length;
+  J.conseil = "L'ordinateur cherche le meilleur coup…"; jRendre();
+  analyser(pos).then((a) => {
+    if (S.mode !== "jouer" || jPos() !== pos) return;
+    const o = a.opts[0];
+    if (!o) J.conseil = "Pas de réponse de l'ordinateur.";
+    else { J.conseilM = o.m; J.conseil = "Meilleur coup : " + numero(i) + E.fr(E.san(pos, o.m)) + " (" + texteEval(o.score, pos.trait) + "). Suite probable : " + pvTexte(pos, i, o.pv) + "."; }
+    jRendre(); dire(J.conseil);
+  });
+}
+function texteRes(fin) {
+  if (fin.k === "n") return "Partie nulle : " + RAISONS[fin.r] + ".";
+  if (S.camp === "deux") return (fin.k === "w" ? "Les Blancs" : "Les Noirs") + " gagnent : " + RAISONS[fin.r] + ".";
+  return fin.k === S.camp ? "Tu gagnes : " + RAISONS[fin.r] + " !" : "L'ordinateur gagne : " + RAISONS[fin.r] + ".";
+}
+function precision(cs) { const v = cs.filter((c) => c.j && c.j.cat).map((c) => c.j.acc); return v.length ? Math.round(v.reduce((t, x) => t + x, 0) / v.length) : null; }
+const cotesJ = () => (S.camp === "deux" ? [["w", "Blancs"], ["b", "Noirs"]] : [[S.camp, "Toi"], [S.camp === "w" ? "b" : "w", "Ordinateur"]]);
+function bilanHTML() {
+  const cs = J.coups.slice(J.depart).filter((c) => c.joue);
+  if (!cs.some((c) => c.j && c.j.cat)) return "";
+  const cotes = cotesJ(), de = (cote) => cs.filter((c) => c.avant.trait === cote), att = cs.filter((c) => c.jAtt).length;
+  let h = '<section class="bilan"><h3>' + (J.fini ? "Bilan de la partie" : "Bilan de la partie en cours") + '</h3><div class="scroll"><table><thead><tr><th scope="col">Coups</th>' + cotes.map(([, t]) => '<th scope="col">' + t + "</th>").join("") + "</tr></thead><tbody>";
+  h += '<tr class="acc"><td>Précision</td>' + cotes.map(([c]) => { const p = precision(de(c)); return "<td>" + (p === null ? "–" : p + " %") + "</td>"; }).join("") + "</tr>";
+  for (const cat of ORDRE) {
+    const ns = cotes.map(([c]) => de(c).filter((x) => x.j && x.j.cat === cat).length);
+    h += "<tr" + (ns.every((x) => !x) ? ' class="zero"' : "") + '><td><span class="lb">' + pastille(cat) + CAT[cat][0] + "</span></td>" + ns.map((x) => "<td>" + x + "</td>").join("") + "</tr>";
+  }
+  return h + "</tbody></table></div>" + (att ? '<p class="petit">' + pluriel(att, "coup", "coups") + " en cours d'analyse.</p>" : "") + "</section>";
+}
+function jRendre() {
+  const pos = jPos(), n = jNoeud(), deux = S.camp === "deux";
+  const o = { tag: "Jouer contre l'ordinateur, niveau " + NIV[PREF.niveau] + ", " + campTexte() };
+  let moi = null, ordi = null;
+  for (let q = J.coups.length - 1; q >= J.depart; q--) { const c = J.coups[q]; if (c.par === "moi") { moi = c; break; } if (!ordi) ordi = c; }
+  if (moi) { o.ret = (deux ? (moi.i % 2 ? "Noirs" : "Blancs") + ", " : "Ton coup ") + numero(moi.i) + moi.fr + " : " + (verdict(moi) || "…"); if (moi.j && moi.j.cat) o.cat = moi.j.cat; }
+  if (ordi) { o.adv = "L'ordinateur a joué " + numero(ordi.i) + ordi.fr + (ordi.j && ordi.j.cat ? " (" + CAT[ordi.j.cat][0].toLowerCase() + ")." : "."); if (ordi.j && ordi.j.cat) o.advCat = ordi.j.cat; }
+  if (J.fini) o.cons = texteRes(J.res);
+  else if (J.attente) o.cons = "L'ordinateur réfléchit…";
+  else if (deux) o.cons = "Aux " + (pos.trait === "w" ? "Blancs" : "Noirs") + " de jouer";
+  else o.cons = E.enEchec(pos, pos.trait === "w") ? "Échec ! À toi de jouer" : "À toi de jouer";
+  const pq = [], nm = n ? nomNoeud(n) : null;
+  if (J.coups.length === J.depart && !J.fini) pq.push("La partie part de la fin de la ligne. L'ordinateur suit la théorie tant qu'il y en a ; chaque coup est jugé.");
+  else if (nm && !J.fini) pq.push("Toujours dans la théorie : " + nomComplet(nm) + ".");
+  if (J.conseil) pq.push(J.conseil);
+  o.pq = pq.join("\n");
+  coach(o);
+  poser(J.conseilM ? [{ m: J.conseilM, cls: "rep" }] : []);
+  const d = J.coups[J.coups.length - 1];
+  B.badge = d && d.joue && d.j && d.j.cat ? { s: d.m.a, cat: d.j.cat } : null;
+  fleches(); marquer(); badgeRendre();
+  const ids = ["j-rejouer", "flip"];
+  if (!J.fini && !J.attente && aMoiJ()) ids.push("j-conseil");
+  if (deux && !J.fini && !J.attente) ids.push("j-ordi");
+  if (J.coups.slice(J.depart).some((c) => c.par === "moi")) ids.push("j-annuler");
+  if (!J.fini && !deux && J.coups.length > J.depart) ids.push("j-abandon");
+  montrerBoutons(ids);
+  $("b-j-annuler").textContent = deux ? "Reprendre le dernier coup" : "Reprendre mon coup";
+  const p = cotesJ().map(([c, t]) => { const x = precision(J.coups.slice(J.depart).filter((y) => y.joue && y.avant.trait === c)); return x === null ? "" : (t === "Toi" ? "toi " : t.toLowerCase() + " ") + x + " %"; }).filter(Boolean);
+  feuilleRendre({ coups: J.coups, cur: J.coups.length, livres: true, prec: p.length ? "Précision : " + p.join(", ") : "", legende: "Les coups de la ligne n'ont pas de pastille ; les suivants sont jugés un par un." });
+  suRendre(bilanHTML());
+}
+
+/* Quiz : reconnaître une ouverture (ou une variante) à ses coups */
+const Q = { cible: -1, choix: [], bon: "", rep: -1, vus: 0, jeton: 0, serie: 0, bons: 0, total: 0, manque: "" };
+function qPool() {
+  if (PREF.portee === "famille") return S.k >= 0 ? FAM[LIG[S.k].f].lignes : [];
+  if (PREF.portee === "favoris") return LIG.filter((L) => L.n && estFav(L.id)).map((L) => L.k);
+  return LIG.filter((L) => L.n && FAM[L.f].r > 0).map((L) => L.k);
+}
+const qLib = (k) => (PREF.portee === "populaires" ? FAM[LIG[k].f].fr : PREF.portee === "famille" ? nomLigne(LIG[k]) : nomComplet(LIG[k]));
+function qNouvelle() {
+  const jt = ++Q.jeton, labels = new Map();
+  for (const k of qPool()) { const t = qLib(k); if (!labels.has(t)) labels.set(t, []); labels.get(t).push(k); }
+  if (labels.size < 4) {
+    Q.cible = -1;
+    Q.manque = PREF.portee === "favoris" ? "Ajoute au moins quatre variantes à tes favoris (l'étoile à côté du nom) pour ce quiz." : "Cette famille a moins de quatre variantes : choisis-en une plus grande dans le menu, ou les ouvertures populaires.";
+    montrer(E.depart(), false, null); qRendre(); return;
+  }
+  const noms = [...labels.keys()], bon = noms[Math.floor(Math.random() * noms.length)], ks = labels.get(bon), k = ks[Math.floor(Math.random() * ks.length)];
+  let autres = noms.filter((t) => t !== bon);
+  if (PREF.portee === "populaires") { const g = FAM[LIG[k].f].g, meme = autres.filter((t) => FAM[LIG[labels.get(t)[0]].f].g === g); if (meme.length >= 3) autres = meme; }
+  Object.assign(Q, { cible: k, bon, choix: melanger([bon].concat(melanger(autres).slice(0, 3))), rep: -1, vus: 0 });
+  montrer(E.depart(), false, null); qRendre();
+  const ns = noeudsDe(LIG[k]);
+  const pas = () => {
+    if (jt !== Q.jeton || Q.vus >= ns.length) return;
+    const n = ns[Q.vus];
+    animer(n.m, false); B.pos = n.pos; B.dernier = n.m; marquer(); Q.vus++; qFeuille();
+    if (Q.vus < ns.length) setTimeout(pas, reduit ? 80 : 420);
+  };
+  setTimeout(pas, 400);
+}
+function qRepondre(j) {
+  if (Q.rep >= 0 || Q.cible < 0) return;
+  Q.rep = j; Q.jeton++; Q.total++;
+  if (Q.choix[j] === Q.bon) { Q.bons++; Q.serie++; if (Q.serie > PREF.record) { PREF.record = Q.serie; prefs(); } } else Q.serie = 0;
+  const L = LIG[Q.cible], ns = noeudsDe(L);
+  Q.vus = ns.length;
+  montrer(L.n.pos, false, ns[ns.length - 1].m);
+  qRendre(); dire(coachTxt);
+}
+function qFeuille() { feuilleRendre({ coups: Q.cible < 0 ? [] : noeudsDe(LIG[Q.cible]).slice(0, Q.vus).map(recN), cur: Q.vus, vide: Q.cible < 0 ? " " : "Les coups arrivent…" }); }
+function qRendre() {
+  const port = { populaires: "ouvertures populaires", famille: "variantes de la famille", favoris: "tes favoris" }[PREF.portee];
+  const o = { tag: "Quiz, " + port + " : série de " + Q.serie + " (record " + PREF.record + ")" };
+  if (Q.cible < 0) { o.cons = "Pas assez de choix"; o.pq = Q.manque; }
+  else if (Q.rep < 0) { o.cons = PREF.portee === "populaires" ? "Quelle est cette ouverture ?" : "Quelle est cette variante ?"; o.pq = "Regarde les coups, puis choisis le bon nom."; }
+  else {
+    const L = LIG[Q.cible], ok = Q.choix[Q.rep] === Q.bon, id = L.idee || FAM[L.f].idee;
+    o.ret = ok ? "Bravo, c'est bien ça !" : "Non : c'était « " + Q.bon + " »."; o.retCls = ok ? "ok" : "non";
+    o.cons = nomComplet(L);
+    o.pq = (id ? "L'idée : " + ideeTxt(id) + "\n" : "") + Q.bons + (Q.bons > 1 ? " bonnes réponses" : " bonne réponse") + " sur " + Q.total + ".";
+  }
+  coach(o);
+  B.fleches = []; B.badge = null; fleches(); badgeRendre();
+  montrerBoutons(Q.cible < 0 ? [] : Q.rep < 0 ? ["q-suivante"] : ["q-suivante", "q-voir"]);
+  $("b-q-suivante").textContent = Q.rep < 0 ? "Passer" : "Question suivante";
+  qFeuille();
+  suRendre(Q.cible < 0 ? "" : "<section><h3>" + (PREF.portee === "populaires" ? "Le nom de l'ouverture" : "Le nom de la variante") + '</h3><div class="qchoix">' + Q.choix.map((t, j) => '<button type="button" class="qr' + (Q.rep >= 0 ? (t === Q.bon ? " ok" : j === Q.rep ? " non" : "") : "") + '" data-rep="' + j + '"' + (Q.rep >= 0 ? " disabled" : "") + ">" + esc(t) + "</button>").join("") + "</div></section>");
+}
+
+/* Révisions du jour (bouton du haut) et listes de variantes */
+function dues() { return LIG.filter((L) => L.n && statut(L.id).k === "due").sort((a, b) => prog.lignes[a.id].du.localeCompare(prog.lignes[b.id].du) || prog.lignes[a.id].b - prog.lignes[b.id].b); }
+function ctaRendre() {
+  const n = dues().length, b = $("cta");
+  b.hidden = !Object.keys(prog.lignes).length;
+  b.disabled = !n;
+  b.textContent = n ? "Révision du jour (" + n + ")" : "Révisions à jour";
+}
+/* Une variante dans une liste : son nom puis ses coups ; sans nom, les coups servent de titre */
+function ligneBtn(L, label, plein) {
+  const st = statut(L.id), ns = noeudsDe(L), d = plein ? 0 : Math.max(0, ns.length - 3), coups = esc(texteSuite(ns.slice(d).map(frN), d)), et = estFav(L.id) ? ETOILE : "";
+  return '<a class="ln' + (L.k === S.k ? " cur" : "") + '" href="#o-' + L.id + '" data-k="' + L.k + '">' + (label ? '<span class="ln-n">' + esc(label) + et + '</span><span class="ln-c">' + coups + "</span>" : '<span class="ln-n ln-k">' + coups + et + "</span>") + (st.t ? '<span class="ln-s ' + st.k + '">' + esc(st.t) + "</span>" : "") + "</a>";
+}
+function variantesHTML(f, page) {
+  if (f.sys) return systemeHTML(f);
+  const grp = new Map();
+  for (const k of f.lignes) { const L = LIG[k], head = L.vFr.split(", ")[0], key = L.s + "|" + head; if (!grp.has(key)) grp.set(key, { s: L.s, head, items: [] }); grp.get(key).items.push(L); }
+  /* la ligne principale d'abord, puis les systèmes les plus fournis (Najdorf, Dragon…) avant les coups rares */
+  const gs = [...grp.values()].map((g, i) => Object.assign(g, { i, p: !f.sous[g.s].q && !g.head ? 1 : 0 }));
+  gs.sort((a, b) => b.p - a.p || b.items.length - a.items.length || a.i - b.i);
+  const ouvert = page && f.lignes.length <= 16;
+  let h = '<ul class="vars">';
+  for (const g of gs) {
+    const s = f.sous[g.s], titre = s.q ? s.q + (g.head ? (s.j || " : ") + g.head : "") : g.head ? maj(g.head) : "Ligne principale";
+    if (g.items.length === 1) { h += "<li>" + ligneBtn(g.items[0], titre) + "</li>"; continue; }
+    h += "<li><details" + (ouvert || g.items.some((L) => L.k === S.k) ? " open" : "") + "><summary>" + esc(titre) + ' <span class="nbv">' + g.items.length + "</span></summary><ul>" + g.items.map((L) => "<li>" + ligneBtn(L, L.vFr.length > g.head.length ? maj(L.vFr.slice(g.head.length).replace(/^,\s*/, "")) : titre) + "</li>").join("") + "</ul></details></li>";
+  }
+  return h + "</ul>";
+}
+function lignesHTML(ls, kind) {
+  if (!ls.length) return '<p class="vide">' + (kind === "fav" ? "Aucun favori pour l'instant : touche l'étoile à côté du nom d'une variante pour la retrouver ici." : kind === "rev" ? "Rien à réviser aujourd'hui." : "Aucune variante ne correspond à ta recherche.") + "</p>";
+  const parF = new Map();
+  for (const L of ls) { if (!parF.has(L.f)) parF.set(L.f, []); parF.get(L.f).push(L); }
+  return '<div class="res">' + [...parF].map(([f, xs]) => '<section><h3><a href="' + lienFam(FAM[f]) + '">' + esc(FAM[f].fr) + '</a></h3><ul class="vars">' + xs.map((L) => "<li>" + ligneBtn(L, nomLigne(L)) + "</li>").join("") + "</ul></section>").join("") + "</div>";
+}
+function indexer() {
+  if (indexe) return;
+  indexe = true;
+  for (const L of LIG) if (L.n) { const f = FAM[L.f], s = sousDe(L), ns = noeudsDe(L); L.q = norm([f.fr, f.en, s.fr, s.en, L.vFr, L.vEn, L.eco, ns.map((n) => n.san).join(" "), ns.map(frN).join(" ")].join(" ")); }
+}
+/* Recherche par coups (« 1.d4 d5 2.Ff4 », en français ou en anglais) : les variantes qui passent par la position obtenue,
+   même par un autre ordre de coups ; null si le texte n'est pas une suite de coups jouables depuis le départ */
+function parCoups(q) {
+  const toks = q.replace(/\d+\s*(?:\.+|…)/g, " ").replace(/…/g, " ").split(/[\s,]+/).filter(Boolean);
+  if (!toks.length || toks.length > 60) return null;
+  let pos = E.depart();
+  for (const t0 of toks) {
+    const t = t0.replace(/[+#!?]/g, "").replace(/0/g, "O"), tb = t.toLowerCase();
+    const ms = E.legaux(pos).map((m) => { const en = E.san(pos, m).replace(/[+#]/g, ""); return { m, en, fr: E.fr(en) }; });
+    const x = ms.find((c) => c.en === t || c.fr === t) || ms.find((c) => c.fr.toLowerCase() === tb || c.en.toLowerCase() === tb);
+    if (!x) return null;
+    pos = E.jouer(pos, x.m);
+  }
+  const vus = new Set(), pile = [...(PARCLE.get(E.cle(pos)) || [])];
+  while (pile.length) { const n = pile.pop(); for (const k of n.lignes) vus.add(k); for (const c of n.fils.values()) pile.push(c); }
+  return [...vus].map((k) => LIG[k]).filter((L) => L.n);
+}
+function rechercheHTML(res, coups) {
+  if (!res.length) return coups ? '<p class="vide">Aucune variante du catalogue ne passe par cette position.</p>' : lignesHTML([], "q");
+  res.sort((a, b) => (FAM[a.f].r || 999) - (FAM[b.f].r || 999) || a.f - b.f || noeudsDe(a).length - noeudsDe(b).length);
+  const max = 80;
+  return '<p class="cpt">' + pluriel(res.length, "variante trouvée", "variantes trouvées") + (res.length > max ? ", voici les " + max + " premières" : "") + "</p>" + lignesHTML(res.slice(0, max), "q");
+}
+/* Menu : accueil (premier coup, ouvertures les plus jouées), page d'un premier coup, page d'une ouverture ; on navigue par l'adresse (#…), le bouton Retour marche */
+const V = { vue: "menu", q: "", c: "", attente: null, jeu: false };
+const PREMIERS = [["e4", "1.e4"], ["d4", "1.d4"], ["c4", "1.c4"], ["Nf3", "1.Cf3"], ["b3", "1.b3"], ["f4", "1.f4"], ["g3", "1.g3"], ["b4", "1.b4"], ["autres", "Autres premiers coups"]];
+const NOM_PREMIER = Object.fromEntries(PREMIERS);
+const lienFam = (f) => "#famille-" + f.slug;
+const famsDe = (c) => FAM.filter((f) => f.lignes.length && f.cases.includes(c));
+const triPop = (fs) => fs.sort((a, b) => (a.r || 999) - (b.r || 999) || b.lignes.length - a.lignes.length || a.fr.localeCompare(b.fr, "fr"));
+/* Noms courts pour les tuiles : « sicilienne, Londres, attaque est-indienne, défense Zukertort » */
+const nomBref = (f) => f.fr.replace(/^(Défense|Partie|Ouverture|Système)\s+(de la |de l'|des |du |de |d')?/, "");
+const bas = (t) => (/^(Gambit|Attaque|Défense|Contre-gambit|Formation|Partie|Ouverture|Système|Spéciale)\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+function nomsBrefs(fs) {
+  const vus = new Set();
+  return fs.map((f) => { let n = nomBref(f); if (vus.has(norm(n))) n = f.fr; vus.add(norm(n)); return bas(n); });
+}
+const appris = (f) => f.lignes.filter((k) => prog.lignes[LIG[k].id]).length;
+/* Sous quel(s) premier(s) coup(s) ranger chaque ouverture : ceux d'au moins un quart de ses variantes (la Réti est en 1.c4 et en 1.Cf3) */
+function classer() {
+  for (const f of FAM) {
+    const n = new Map();
+    for (const k of f.lignes) { let x = LIG[k].n; while (x.parent && x.parent !== RACINE) x = x.parent; n.set(x.san, (n.get(x.san) || 0) + 1); }
+    const tot = f.lignes.length;
+    f.cases = [...n].filter(([c, v]) => NOM_PREMIER[c] && c !== "autres" && v / tot >= 0.25 && (v >= 2 || v === tot)).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+    if (!f.cases.length) f.cases = ["autres"];
+  }
+}
+/* Ligne principale d'une ouverture : on suit, coup après coup, la branche qui a le plus de ses variantes */
+function principale(f) {
+  if (f.princ !== undefined) return f.princ;
+  const mien = new Set(f.lignes), cnt = new Map();
+  for (const k of f.lignes) for (let x = LIG[k].n; x; x = x.parent) cnt.set(x, (cnt.get(x) || 0) + 1);
+  let n = RACINE, best = f.lignes[0];
+  for (;;) {
+    let suiv = null, c = 0;
+    for (const x of n.fils.values()) { const v = cnt.get(x) || 0; if (v > c) { c = v; suiv = x; } }
+    if (!suiv) break;
+    n = suiv;
+    const own = n.lignes.find((k) => mien.has(k));
+    if (own !== undefined) best = own;
+  }
+  return (f.princ = best);
+}
+/* Le premier coup affiché au-dessus d'une ouverture : celui de la page d'où l'on vient, sinon le plus fréquent ; aucun si elle est seule sous ce coup */
+function premierDe(f) { const c = f.cases.includes(V.c) ? V.c : f.cases[0]; return famsDe(c).length > 1 ? c : ""; }
+const lienPremier = (c) => { const fs = famsDe(c); return fs.length === 1 ? lienFam(fs[0]) : "#premier-" + c; };
+function fil(items) {
+  const nav = $("fil");
+  nav.hidden = !items;
+  nav.innerHTML = items ? items.map(([t, h], j) => (j ? '<span class="sep" aria-hidden="true">›</span>' : "") + (h ? '<a href="' + h + '">' + esc(t) + "</a>" : '<span aria-current="page">' + esc(t) + "</span>")).join("") : "";
+}
+function filFam(f, fin) {
+  const c = premierDe(f), it = [["Accueil", "#accueil"]];
+  if (c) it.push([NOM_PREMIER[c], "#premier-" + c]);
+  it.push(fin ? [f.fr, lienFam(f)] : [f.fr]);
+  if (fin) it.push([fin]);
+  return it;
+}
+function afficher(vue) {
+  const avant = V.vue;
+  V.vue = vue;
+  document.body.dataset.vue = vue;
+  $("jeu").hidden = vue !== "jeu";
+  $("cherche").hidden = $("resume").hidden = vue === "jeu";
+  $("legende").hidden = vue !== "jeu";
+  if (avant === "jeu" && vue !== "jeu") taire();
+}
+function menu(h) { afficher("menu"); $("menu").innerHTML = h; }
+function tagsFam(f) {
+  const a = appris(f);
+  return '<span class="t-b"><span class="tag n">' + (campFam(f) === "b" ? "Avec les Noirs" : "Avec les Blancs") + "</span>" + (f.d ? '<span class="tag">Pour débuter</span>' : "") + (a ? '<span class="tag a">' + a + (a > 1 ? " apprises" : " apprise") + "</span>" : "") + "</span>";
+}
+/* Les coups sous le nom d'une tuile : sur la page d'un premier coup, une ligne qui commence par ce coup (l'attaque est-indienne en 1.Cf3) */
+const coup1 = (k) => { let x = LIG[k].n; while (x.parent && x.parent !== RACINE) x = x.parent; return x.san; };
+const ligneTuile = (f) => { const k = V.c && V.c !== "autres" && f.cases.includes(V.c) ? f.lignes.find((j) => coup1(j) === V.c) : undefined; return LIG[k === undefined ? f.lignes[0] : k]; };
+const tuileFam = (f) => '<a class="tuile" href="' + lienFam(f) + '"><span class="t-n">' + esc(f.fr) + '</span><span class="t-d">' + esc(texteLigne(ligneTuile(f), 6)) + '</span><span class="t-m">' + pluriel(f.lignes.length, "variante", "variantes") + "</span>" + tagsFam(f) + "</a>";
+function tuileCoup([c, t]) {
+  const fs = triPop(famsDe(c));
+  if (!fs.length) return "";
+  const nv = fs.reduce((s, f) => s + f.lignes.length, 0);
+  let d;
+  if (c === "autres") { const n = new Map(); for (const f of fs) for (const k of f.lignes) { let x = LIG[k].n; while (x.parent && x.parent !== RACINE) x = x.parent; n.set(x.san, (n.get(x.san) || 0) + 1); } d = [...n].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s]) => "1." + E.fr(s)).join(", ") + "…"; }
+  else d = maj(nomsBrefs(fs.slice(0, 4)).join(", ")) + (fs.length > 4 ? "…" : "");
+  return '<a class="tuile coup" href="' + lienPremier(c) + '"><span class="t-c">' + esc(c === "autres" ? "Autres" : t) + '</span><span class="t-d">' + esc(d) + '</span><span class="t-m">' + (fs.length > 1 ? pluriel(fs.length, "ouverture", "ouvertures") + ", " : "") + pluriel(nv, "variante", "variantes") + "</span></a>";
+}
+function pageAccueil() {
+  V.c = "";
+  fil(null);
+  let h = "";
+  const L = LIG.find((x) => x.n && x.id === PREF.id), d = dues(), nf = FAM.filter((f) => f.lignes.length).length;
+  h += '<div class="haut">' + (L ? '<a class="reprendre" href="#o-' + L.id + '"><span class="r-l">Reprendre</span><span class="r-n">' + esc(nomComplet(L)) + '</span><span class="r-c">' + esc(texteLigne(L, 10)) + "</span></a>" : "") + (d.length ? '<button class="reprendre rev" type="button" data-a="revision"><span class="r-l">Révision du jour</span><span class="r-n">' + pluriel(d.length, "variante à rejouer de mémoire", "variantes à rejouer de mémoire") + "</span></button>" : "") + mpCarte() + "</div>";
+  h += '<h2 class="m-t">Choisis ton premier coup</h2><div class="tuiles coups">' + PREMIERS.map(tuileCoup).join("") + "</div>";
+  h += '<h2 class="m-t">Les ouvertures les plus jouées</h2><div class="tuiles">' + FAM.filter((f) => f.r > 0 && f.lignes.length).sort((a, b) => a.r - b.r).slice(0, 16).map(tuileFam).join("") + '</div><p class="plus"><a class="lien" href="#toutes">Voir les ' + nf + " ouvertures</a></p>";
+  const favs = LIG.filter((x) => x.n && estFav(x.id));
+  if (favs.length) h += '<h2 class="m-t">Tes favoris</h2>' + lignesHTML(favs, "fav");
+  h += '<h2 class="m-t">Te tester</h2><div class="tuiles"><button class="tuile" type="button" data-a="quiz-pop"><span class="t-n">Quiz des ouvertures</span><span class="t-d">Les coups se jouent sur l\'échiquier : trouve le nom de l\'ouverture parmi quatre.</span></button></div>';
+  h += '<p class="credit">Liste des ouvertures : base libre de lichess (domaine public), noms traduits en français.</p>';
+  menu(h);
+}
+function blocFams(t, fs) {
+  if (!fs.length) return "";
+  const pop = fs.filter((f) => f.r > 0 || f.lignes.length >= 8), rares = fs.filter((f) => !pop.includes(f));
+  return '<h3 class="m-s">' + esc(t) + "</h3>" + (pop.length ? '<div class="tuiles">' + pop.map(tuileFam).join("") + "</div>" : "") + (rares.length ? '<details class="rares"' + (pop.length ? "" : " open") + "><summary>Plus rares (" + rares.length + ')</summary><div class="tuiles">' + rares.map(tuileFam).join("") + "</div></details>" : "");
+}
+function pagePremier(c) {
+  const fs = famsDe(c);
+  if (fs.length === 1) { pageFamille(fs[0]); return; }
+  V.c = c;
+  fil([["Accueil", "#accueil"], [NOM_PREMIER[c]]]);
+  const nv = fs.reduce((s, f) => s + f.lignes.length, 0);
+  const bl = triPop(fs.filter((f) => campFam(f) === "w")), no = triPop(fs.filter((f) => campFam(f) === "b"));
+  menu('<h2 class="m-h">' + (c === "autres" ? "Les autres premiers coups" : "Les ouvertures en " + NOM_PREMIER[c]) + '</h2><p class="m-intro">' + pluriel(fs.length, "ouverture", "ouvertures") + ", " + pluriel(nv, "variante", "variantes") + ". Choisis une ouverture pour voir ses variantes.</p>" + blocFams("Avec les Blancs", bl) + blocFams(c === "autres" ? "Avec les Noirs" : "Avec les Noirs, contre " + NOM_PREMIER[c], no));
+}
+function pageToutes() {
+  V.c = "";
+  fil([["Accueil", "#accueil"], ["Toutes les ouvertures"]]);
+  let h = '<h2 class="m-h">Toutes les ouvertures</h2><p class="m-intro">Rangées par premier coup des Blancs. Une ouverture jouée de deux façons apparaît deux fois.</p>';
+  const alpha = (t) => t.replace(/[«»"]/g, "").replace(/\s+/g, " ").trim();
+  for (const [c, t] of PREMIERS) {
+    const fs = famsDe(c).sort((a, b) => alpha(a.fr).localeCompare(alpha(b.fr), "fr"));
+    if (fs.length) h += '<h3 class="m-s">' + esc(t) + '</h3><ul class="toutes">' + fs.map((f) => '<li><a href="' + lienFam(f) + '">' + esc(f.fr) + " <span>" + f.lignes.length + "</span></a></li>").join("") + "</ul>";
+  }
+  menu(h);
+}
+function pageFamille(f) {
+  if (!f.cases.includes(V.c)) V.c = "";
+  const P = LIG[principale(f)], a = appris(f);
+  fil(filFam(f));
+  menu('<div class="fp"><div class="fp-t"><h2 class="m-h">' + esc(f.fr) + "</h2>" + tagsFam(f) + "</div>" + (f.idee ? '<p class="fp-i">' + esc(f.idee) + "</p>" : "") + '<p class="fp-m">' + pluriel(f.lignes.length, "variante", "variantes") + (a ? ", dont " + a + (a > 1 ? " apprises" : " apprise") : "") + '</p><div class="fp-a"><a class="btn prim" href="#o-' + P.id + '">Commencer par la ligne principale</a>' + (f.lignes.length >= 4 ? '<button class="btn" type="button" data-a="quiz-famille" data-f="' + f.i + '">Quiz sur ses variantes</button>' : "") + '</div><p class="fp-c"><span>Ligne principale :</span> ' + esc(texteLigne(P)) + '</p></div><h2 class="m-t">Toutes ses variantes</h2>' + variantesHTML(f, true));
+}
+function pageRecherche(q) {
+  fil(null);
+  indexer();
+  const pc = parCoups(q);
+  let fs, res;
+  if (pc) {
+    /* les ouvertures qui ont le plus de variantes passant par cette position d'abord */
+    const nb = new Map();
+    for (const L of pc) nb.set(L.f, (nb.get(L.f) || 0) + 1);
+    fs = [...nb.keys()].map((i) => FAM[i]).sort((a, b) => nb.get(b.i) - nb.get(a.i) || (a.r || 999) - (b.r || 999));
+    /* sans les ouvertures qui n'y passent que par quelques transpositions (1.e4 c5 : la sicilienne, pas la ptérodactyle) */
+    if (fs.length) { const top = nb.get(fs[0].i); fs = fs.filter((f) => nb.get(f.i) * 10 >= top); }
+    res = pc;
+  } else {
+    const toks = norm(q).replace(/\d+\.+/g, " ").replace(/…/g, " ").split(/\s+/).filter((t) => t && !/^\d+$/.test(t));
+    fs = toks.length ? triPop(FAM.filter((f) => f.lignes.length && toks.every((t) => norm(f.fr + " " + f.en).includes(t)))) : [];
+    res = toks.length ? LIG.filter((L) => L.n && toks.every((t) => L.q.includes(t))) : [];
+  }
+  menu('<h2 class="m-h">Recherche : « ' + esc(q.trim()) + " »</h2>" + (fs.length ? '<h3 class="m-s">Ouvertures</h3><div class="tuiles">' + fs.slice(0, 12).map(tuileFam).join("") + "</div>" : "") + '<h3 class="m-s">Variantes</h3>' + rechercheHTML(res, !!pc));
+}
+/* Mes parties : les parties chess.com (ou lichess) de la personne, pour son bilan et son pourcentage de victoires à chaque coup.
+   Une page d'artifact ne peut pas appeler chess.com (connexions vers les autres sites bloquées). Deux façons de les avoir :
+   - Claude les récupère (parties-chesscom.js, quand le propriétaire lui envoie le lien de son profil) et les publie avec l'appli
+     sous donnees/<empreinte de son id>.json ; la page les fusionne au chargement (mpClaude) ;
+   - à la main : fichiers PGN des liens mensuels de l'API publique, ou texte collé.
+   Gardées sur son compte Claude (document privé), une partie par ligne :
+   « id|camp w/b|résultat v/n/d|cadence u/z/r/q|date AAAAMMJJ|coups » (30 demi-coups au plus, notation anglaise) */
+const CLE_PARTIES = "toutes-ouvertures-parties", MAXD = 30, MAXP = 3000;
+const CADENCES = [["", "Toutes les cadences"], ["u", "Bullet"], ["z", "Blitz"], ["r", "Rapide"], ["q", "Quotidien"]];
+const NOM_CAD = { u: "bullet", z: "blitz", r: "rapide", q: "quotidien" }, NOM_TC = { bullet: "u", blitz: "z", rapid: "r", daily: "q" };
+const MP = { pseudo: "", maj: 0, au: 0, rc: 0, mf: [], g: [], idx: false, local: false, mois: 12, msg: "", effacer: false, charge: false, essai: 0 };
+const pseudoOk = (p) => /^[A-Za-z0-9_-]{2,40}$/.test(p);
+let PROPRIO = false;
+/* Le pseudo d'un lien de profil (chess.com/member/x, /stats/…/x, /games/archive/x) ou d'un pseudo seul ; "" sinon */
+function pseudoDuLien(v) {
+  v = String(v || "").trim();
+  const m = /chess\.com\/(?:[a-z]{2}(?:-[a-z]{2,4})?\/)?(?:member|members|profile|pub\/player|games\/archive|stats(?:\/[a-z0-9]+){1,2})\/([A-Za-z0-9_-]{2,40})/i.exec(v);
+  if (m) return m[1];
+  v = v.replace(/^@/, "");
+  return pseudoOk(v) ? v : "";
+}
+function mpLire(o) {
+  const r = { pseudo: "", maj: 0, au: 0, rc: 0, mf: [], g: [] };
+  if (!o || typeof o !== "object") return r;
+  if (typeof o.pseudo === "string" && pseudoOk(o.pseudo)) r.pseudo = o.pseudo;
+  r.maj = Number(o.maj) || 0;
+  r.au = Number(o.au) || 0;
+  r.rc = Number(o.rc) || 0;
+  if (typeof o.mf === "string") r.mf = [...new Set(o.mf.split(",").filter((m) => /^\d{4}\/\d\d$/.test(m)))];
+  const vus = new Set();
+  for (const l of String(o.g || "").split("\n")) {
+    const x = l.split("|");
+    if (x.length !== 6 || vus.has(x[0]) || !/^[a-z0-9]{2,40}$/i.test(x[0]) || !/^[wb]$/.test(x[1]) || !/^[vnd]$/.test(x[2]) || !/^[uzrq]?$/.test(x[3]) || !/^(\d{8})?$/.test(x[4])) continue;
+    const s = x[5] ? x[5].split(" ").filter((t) => /^[A-Za-z0-9=+#-]{2,8}$/.test(t)).slice(0, MAXD) : [];
+    if (!s.length) continue;
+    vus.add(x[0]);
+    r.g.push({ id: x[0], c: x[1], r: x[2], t: x[3], d: x[4] ? x[4].slice(0, 4) + "-" + x[4].slice(4, 6) + "-" + x[4].slice(6) : "", s });
+  }
+  return r;
+}
+const mpTexte = () => MP.g.map((g) => [g.id, g.c, g.r, g.t, g.d.replace(/-/g, ""), g.s.join(" ")].join("|")).join("\n");
+function mpPrendre(r) { MP.pseudo = r.pseudo; MP.maj = r.maj; MP.au = r.au; MP.rc = r.rc; MP.mf = r.mf; MP.g = r.g; MP.idx = false; }
+try { mpPrendre(mpLire(JSON.parse(localStorage.getItem(CLE_PARTIES) || "{}"))); } catch (e) {}
+let mpRef = null, mpEcr = null, mpEncore = false;
+const mpOu = () => (mpRef && !MP.local ? "Tes parties sont enregistrées sur ton compte Claude (tu les retrouves sur ton téléphone) et personne d'autre ne les voit." : AUTONOME ? "Tes parties restent sur cet appareil : personne d'autre ne les voit." : "Tes parties sont enregistrées dans ce navigateur.");
+const mpObjet = () => ({ v: 1, pseudo: MP.pseudo, maj: MP.maj, au: MP.au, rc: MP.rc, mf: MP.mf.join(","), g: mpTexte() });
+function mpLocal() { try { localStorage.setItem(CLE_PARTIES, JSON.stringify(mpObjet())); } catch (e) {} }
+function mpSauver() {
+  const o = mpObjet();
+  try { localStorage.setItem(CLE_PARTIES, JSON.stringify(o)); } catch (e) {}
+  if (!mpRef) return;
+  if (mpEcr) { mpEncore = true; return; }
+  mpEcr = Promise.resolve().then(() => mpRef.set(o)).then(() => { MP.local = false; }, () => { MP.local = true; }).finally(() => { mpEcr = null; const el = $("mp-ou"); if (el) el.textContent = mpOu(); if (mpEncore) { mpEncore = false; mpSauver(); } });
+}
+function mpMsg(t) { MP.msg = t; for (const k of ["mp-msg", "mp-etat"]) { const el = $(k); if (el) el.textContent = t; } }
+
+/* Lecture des fichiers : PGN (plusieurs parties à la suite) ou JSON d'un mois de l'API chess.com */
+function lirePgn(txt, tc) {
+  const out = [];
+  for (const b of String(txt).replace(/\r/g, "").split(/\n\s*\n(?=\s*\[\w+\s+")/)) {
+    const h = {};
+    b.replace(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm, (_, k, v) => { h[k] = v.replace(/\\(.)/g, "$1"); return ""; });
+    if (!h.White || !h.Black) continue;
+    let corps = b.replace(/^\s*\[.*\]\s*$/gm, " ").replace(/\{[^}]*\}/g, " ").replace(/;[^\n]*/g, " ");
+    for (let k = 0; k < 6 && corps.includes("("); k++) corps = corps.replace(/\([^()]*\)/g, " ");
+    const toks = corps.replace(/\$\d+/g, " ").replace(/\d+\s*\.+/g, " ").split(/\s+/).filter((t) => t && !/^(1-0|0-1|1\/2-1\/2|½-½|\*)$/.test(t));
+    out.push({ h, toks, tc: tc || "" });
+  }
+  return out;
+}
+/* Un mois de l'API chess.com (JSON) → parties lues ; seulement les échecs normaux */
+const partiesApi = (j) => (j && Array.isArray(j.games) ? j.games.filter((g) => g && typeof g.pgn === "string" && (!g.rules || g.rules === "chess")).flatMap((g) => lirePgn(g.pgn, typeof g.time_class === "string" ? g.time_class : "")) : []);
+function lireFichier(txt) {
+  const t = String(txt).replace(/^﻿/, "").trim();
+  if (t[0] !== "{") return lirePgn(t);
+  try {
+    return partiesApi(JSON.parse(t));
+  } catch (e) {}
+  return [];
+}
+function cadenceDe(h, tc) {
+  if (NOM_TC[tc]) return NOM_TC[tc];
+  const t = h.TimeControl || "";
+  if (t === "-" || t.includes("/")) return "q";
+  const [b, i] = t.split("+").map(Number);
+  if (!Number.isFinite(b) || b <= 0) return "";
+  const est = b + 40 * (i || 0);
+  return est < 180 ? "u" : est < 600 ? "z" : "r";
+}
+function hacher(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function idDe(h, toks) {
+  const u = (h.Link || "") + " " + (h.Site || "");
+  let m = /chess\.com\/game\/(live|daily)\/(\d+)/.exec(u);
+  if (m) return "c" + (m[1] === "daily" ? "d" : "") + m[2];
+  m = /lichess\.org\/([A-Za-z0-9]{8})/.exec(u);
+  if (m) return "l" + m[1];
+  return "h" + hacher([h.Date, h.UTCTime || h.StartTime || h.Time || "", h.White, h.Black, h.Result, toks.slice(0, 20).join(" ")].join("|"));
+}
+/* Une partie lue → { id, c: ton camp, r: v / n / d de ton point de vue, t: cadence, d: date, s: coups } ; null si ce n'est pas la tienne ou pas des échecs normaux */
+function partieDe(p, nb) {
+  const h = p.h;
+  if (h.SetUp === "1" || h.FEN || (h.Variant && !/^standard$/i.test(h.Variant))) return null;
+  const c = norm(h.White) === nb ? "w" : norm(h.Black) === nb ? "b" : "", res = { "1-0": "w", "0-1": "b", "1/2-1/2": "n" }[h.Result];
+  if (!c || !res) return null;
+  let pos = E.depart();
+  const s = [];
+  for (const t of p.toks) {
+    if (s.length >= MAXD) break;
+    let m;
+    try { m = E.depuisSanVite(pos, t); } catch (e) { break; }
+    s.push(t.replace(/[+#!?]/g, "").replace(/0/g, "O"));
+    pos = E.jouer(pos, m);
+  }
+  if (!s.length) return null;
+  const dt = /^(\d{4})\.(\d\d)\.(\d\d)$/.exec(h.UTCDate || h.Date || "");
+  return { id: idDe(h, p.toks), c, r: res === "n" ? "n" : res === c ? "v" : "d", t: cadenceDe(h, p.tc), d: dt ? dt[1] + "-" + dt[2] + "-" + dt[3] : "", s };
+}
+/* Le pseudo qu'on retrouve dans presque toutes les parties d'un fichier */
+function pseudoProbable(ps) {
+  const n = new Map();
+  for (const p of ps) for (const x of [p.h.White, p.h.Black]) { const k = norm(x); if (!n.has(k)) n.set(k, { nom: x, c: 0 }); n.get(k).c++; }
+  const b = [...n.values()].sort((x, y) => y.c - x.c)[0];
+  return b && b.c >= Math.max(2, ps.length * 0.6) && pseudoOk(b.nom) ? b.nom : "";
+}
+async function mpImporter(textes) {
+  const ps = [];
+  for (const x of textes) ps.push(...lireFichier(x.txt));
+  if (!ps.length) { mpMsg("Aucune partie trouvée : il faut les fichiers PGN téléchargés par les liens ci-dessus."); return; }
+  let pseudo = MP.pseudo, note = "";
+  const a = norm(pseudo);
+  if (!pseudo || !ps.some((p) => norm(p.h.White) === a || norm(p.h.Black) === a)) {
+    const prob = pseudoProbable(ps);
+    if (!prob) { mpMsg(pseudo ? "Aucune partie de « " + pseudo + " » dans ces fichiers." : "Écris d'abord ton pseudo chess.com : il dit de quel côté tu jouais."); return; }
+    if (pseudo) note = " Ces parties sont celles de « " + prob + " » : c'est maintenant le pseudo lié.";
+    pseudo = prob;
+  }
+  for (const p of ps) { const x = norm(p.h.White) === norm(pseudo) ? p.h.White : norm(p.h.Black) === norm(pseudo) ? p.h.Black : ""; if (x && pseudoOk(x)) { pseudo = x; break; } }
+  const nb = norm(pseudo), autre = !!MP.pseudo && norm(MP.pseudo) !== nb, base = autre ? [] : MP.g.slice(), vus = new Set(base.map((g) => g.id));
+  let nouv = 0, dbl = 0, ign = 0;
+  mpMsg("Lecture de " + pluriel(ps.length, "partie", "parties") + "…");
+  for (let j = 0; j < ps.length; j++) {
+    if (j % 150 === 149) await attendre(0);
+    const g = partieDe(ps[j], nb);
+    if (!g) { ign++; continue; }
+    if (vus.has(g.id)) { dbl++; continue; }
+    vus.add(g.id); base.push(g); nouv++;
+  }
+  base.sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0));
+  const trop = Math.max(0, base.length - MAXP);
+  MP.g = base.slice(0, MAXP); MP.pseudo = pseudo; MP.maj = Date.now(); MP.idx = false; MP.effacer = false;
+  mpSauver();
+  MP.msg = (nouv ? pluriel(nouv, "partie ajoutée", "parties ajoutées") + "." : "Aucune nouvelle partie.") + (dbl ? " " + pluriel(dbl, "était déjà là", "étaient déjà là") + "." : "") + (ign ? " " + pluriel(ign, "partie ignorée", "parties ignorées") + " (variantes comme le 960, parties sans coup)." : "") + (trop ? " Seules tes " + MAXP.toLocaleString("fr-FR") + " parties les plus récentes sont gardées." : "") + note;
+  if (location.hash === "#parties") pageParties(); else location.hash = "#parties";
+}
+async function mpFichiers(fs) {
+  const textes = [];
+  for (const f of fs) { if (f.size > 40e6) continue; try { textes.push({ nom: f.name, txt: await f.text() }); } catch (e) {} }
+  if (!textes.length) { mpMsg("Ces fichiers n'ont pas pu être lus."); return; }
+  mpImporter(textes);
+}
+/* Version installable (AUTONOME) : l'appli lit elle-même l'API publique de chess.com, qui accepte les pages des autres sites.
+   Du mois le plus récent au plus ancien, jusqu'à MAXP parties. MP.mf = mois lus après leur fin (pas relus) ; MP.rc = dernière
+   récupération réussie : en ouvrant Mes parties, nouvelle lecture au plus une fois par heure (10 min après un échec). */
+const boutonRecup = (cls) => '<button class="' + cls + '" type="button" data-a="mp-recup"' + (MP.charge ? " disabled" : "") + ">" + (MP.charge ? "Récupération en cours…" : MP.g.length ? "Mettre à jour mes parties" : "Récupérer mes parties") + "</button>";
+const moisFr = (m) => new Date(Number(m.slice(0, 4)), Number(m.slice(5, 7)) - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+async function apiChess(url) {
+  for (let k = 0; ; k++) {
+    const r = await fetch(url);
+    if (r.status === 404 || r.status === 410) return null;
+    if (r.status === 429 && k < 3) { await attendre(2000 * (k + 1)); continue; }
+    if (!r.ok) throw new Error("chess.com " + r.status);
+    return r.json();
+  }
+}
+function mpAuto() {
+  const t = Date.now();
+  if (!AUTONOME || !MP.pseudo || MP.charge || navigator.onLine === false || t - MP.rc < 36e5 || t - MP.essai < 6e5) return;
+  MP.essai = t;
+  setTimeout(mpRecuperer, 300);
+}
+async function mpRecuperer() {
+  if (!AUTONOME || MP.charge || !MP.pseudo) return;
+  MP.charge = true; MP.essai = Date.now();
+  voieRendre();
+  document.querySelectorAll('[data-a="mp-recup"]').forEach((b) => { b.disabled = true; b.textContent = "Récupération en cours…"; });
+  const qui = MP.pseudo, nb = norm(qui), u = "https://api.chess.com/pub/player/" + encodeURIComponent(qui.toLowerCase()) + "/games/";
+  const base = MP.g.slice(), vus = new Set(base.map((g) => g.id)), mf = new Set(MP.mf), d = new Date();
+  const cour = d.getUTCFullYear() + "/" + String(d.getUTCMonth() + 1).padStart(2, "0");
+  let nouv = 0, nom = qui, erreur = "", fini = false;
+  try {
+    const a = await apiChess(u + "archives");
+    if (!a) erreur = "Je ne trouve pas « " + qui + " » sur chess.com : vérifie le lien ou le pseudo.";
+    else {
+      const mois = (Array.isArray(a.archives) ? a.archives : []).map((x) => (/\/games\/(\d{4}\/\d\d)$/.exec(String(x)) || [])[1]).filter(Boolean).sort().reverse();
+      for (let k = 0; k < mois.length && base.length < MAXP; k++) {
+        const m = mois[k];
+        if (mf.has(m)) continue;
+        mpMsg("Je lis tes parties de " + moisFr(m) + " (" + (k + 1) + " sur " + mois.length + ")…");
+        const ps = partiesApi(await apiChess(u + m));
+        for (let i = 0; i < ps.length; i++) {
+          if (i % 150 === 149) await attendre(0);
+          const h = ps[i].h;
+          if (nom === qui) { const x = norm(h.White) === nb ? h.White : norm(h.Black) === nb ? h.Black : ""; if (x && pseudoOk(x)) nom = x; }
+          const g = partieDe(ps[i], nb);
+          if (g && !vus.has(g.id)) { vus.add(g.id); base.push(g); nouv++; }
+        }
+        if (m < cour) mf.add(m);
+      }
+      fini = true;
+    }
+  } catch (e) {
+    erreur = navigator.onLine === false ? "Pas de connexion internet : reconnecte-toi, puis touche « Mettre à jour mes parties »." : "chess.com ne répond pas pour l'instant : réessaie dans un moment, ou ajoute tes fichiers à la main.";
+  }
+  MP.charge = false;
+  if (MP.pseudo !== qui) { MP.essai = 0; if (MP.pseudo) mpRecuperer(); return; }
+  const trop = base.length > MAXP;
+  if (nouv) { base.sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0)); MP.g = base.slice(0, MAXP); MP.idx = false; }
+  if (fini) MP.rc = Date.now();
+  if (nouv || fini || mf.size !== MP.mf.length) { MP.mf = [...mf].sort(); MP.pseudo = nom; MP.maj = Date.now(); MP.effacer = false; mpSauver(); }
+  const n = nouv ? pluriel(nouv, "partie récupérée", "parties récupérées") + (fini ? " sur chess.com." : ".") : "";
+  MP.msg = erreur ? (n ? n + " " : "") + erreur
+    : n ? n + (trop ? " Seules tes " + MAXP.toLocaleString("fr-FR") + " parties les plus récentes sont gardées." : "")
+    : MP.g.length ? "Tout est à jour : pas de nouvelle partie sur chess.com." : "Aucune partie sur ce compte chess.com pour l'instant.";
+  if (location.hash === "#parties" && V.vue === "menu" && !V.q.trim()) pageParties(); else menuMaj();
+}
+/* Parties récupérées par Claude (parties-chesscom.js) et publiées avec l'appli sous donnees/<empreinte>.json : l'empreinte
+   (SHA-256 de « toutes-ouvertures: » + id) ne se devine pas sans l'id de la personne. Fusionnées une fois par fichier (au). */
+async function empreinte(id) {
+  const o = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("toutes-ouvertures:" + id));
+  return [...new Uint8Array(o)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+async function mpClaude(id) {
+  let f;
+  try {
+    const r = await fetch("donnees/" + (await empreinte(id)) + ".json", { cache: "no-store" });
+    if (!r.ok) return;
+    f = mpLire(await r.json());
+  } catch (e) { return; }
+  if (!f.g.length || !f.au || f.au <= MP.au) return;
+  const meme = !MP.pseudo || !f.pseudo || norm(MP.pseudo) === norm(f.pseudo), base = meme ? MP.g.slice() : [], vus = new Set(base.map((g) => g.id));
+  let nouv = 0;
+  for (const g of f.g) if (!vus.has(g.id)) { vus.add(g.id); base.push(g); nouv++; }
+  base.sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0));
+  MP.g = base.slice(0, MAXP); MP.pseudo = f.pseudo || MP.pseudo; MP.au = f.au; MP.maj = Date.now(); MP.idx = false; MP.effacer = false;
+  MP.msg = nouv ? pluriel(nouv, "partie ajoutée par Claude", "parties ajoutées par Claude") + "." : "";
+  mpSauver();
+  if (V.vue === "jeu") { if (S.mode === "decouvrir") dRendre(); } else menuMaj();
+}
+
+/* Index : pour chaque partie, la suite de ses positions (numérotées) et de ses coups (« de-a-promo »), et la dernière position du catalogue atteinte */
+const POSN = new Map();
+const posN = (k) => { let n = POSN.get(k); if (n === undefined) { n = POSN.size; POSN.set(k, n); } return n; };
+function indexerPartie(g) {
+  let pos = E.depart(), o = null;
+  const p = [posN(E.cle(pos))], mv = [];
+  for (const t of g.s) {
+    let m;
+    try { m = E.depuisSanVite(pos, t); } catch (e) { break; }
+    mv.push(m.de + "-" + m.a + "-" + (m.promo || ""));
+    pos = E.jouer(pos, m);
+    const k = E.cle(pos), x = PARPOS.get(k);
+    p.push(posN(k));
+    if (x && x !== RACINE) o = x;
+  }
+  g.p = p; g.mv = mv; g.o = o;
+}
+let mpCalc = null;
+function mpPret() {
+  if (MP.idx) return Promise.resolve();
+  if (!mpCalc) mpCalc = (async () => {
+    for (;;) { const gs = MP.g; let j = 0; for (const g of gs) if (!g.p) { indexerPartie(g); if (++j % 120 === 0) await attendre(0); } if (MP.g === gs) break; }
+    MP.idx = true; mpCalc = null;
+  })();
+  return mpCalc;
+}
+const coupDe = (pos, k, legal) => { const [de, a, p] = k.split("-"); return (legal || E.legaux(pos)).find((x) => x.de === Number(de) && x.a === Number(a) && (x.promo || "") === p) || null; };
+const mpFiltre = (camp) => MP.g.filter((g) => (!camp || g.c === camp) && (!PREF.cadence || g.t === PREF.cadence));
+function bilan(gs) { const r = { n: gs.length, v: 0, nl: 0, d: 0 }; for (const g of gs) r[g.r === "v" ? "v" : g.r === "n" ? "nl" : "d"]++; return r; }
+const pc = (a, n) => (n ? Math.round((100 * a) / n) : 0);
+const pcT = (a, n) => pc(a, n) + " %";
+const barreHTML = (r, cls) => (r.n ? '<span class="barre' + (cls ? " " + cls : "") + '" aria-hidden="true"><i class="bv" style="width:' + ((100 * r.v) / r.n).toFixed(2) + '%"></i><i class="bn" style="width:' + ((100 * r.nl) / r.n).toFixed(2) + '%"></i><i class="bd" style="width:' + ((100 * r.d) / r.n).toFixed(2) + '%"></i></span>' : "");
+const detailRes = (r) => pluriel(r.v, "victoire", "victoires") + ", " + pluriel(r.nl, "nulle", "nulles") + ", " + pluriel(r.d, "défaite", "défaites");
+const dateFr = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
+
+/* Découvrir : les coups joués dans cette position dans tes parties, avec ton pourcentage de victoires pour chacun */
+function mesCoupsHTML(pos, n, i, legal) {
+  if (!MP.g.length) return i === 0 ? '<section><h3>Tes parties chess.com</h3><p class="vide">Lie ton compte pour voir ici, à chaque coup, ton pourcentage de victoires. <a class="lien" href="#parties">Lier mon compte</a></p></section>' : "";
+  if (!MP.idx) { const k = E.cle(pos); mpPret().then(() => { if (S.mode === "decouvrir" && V.vue === "jeu" && E.cle(dPos()) === k) dRendre(); }); return '<section><h3>Dans tes parties</h3><p class="vide">Je compte tes parties…</p></section>'; }
+  const camp = S.camp === "deux" ? "" : S.camp, id = POSN.get(E.cle(pos));
+  const filtre = [camp === "w" ? "avec les Blancs" : camp === "b" ? "avec les Noirs" : "", PREF.cadence ? "en " + NOM_CAD[PREF.cadence] : ""].filter(Boolean).join(", ");
+  const titre = (!camp ? "Les coups joués ici dans tes parties" : pos.trait === camp ? "Ce que tu as joué ici dans tes parties" : "Ce qu'ont joué tes adversaires ici") + (filtre ? " (" + filtre + ")" : "");
+  const par = new Map(), ici = [];
+  if (id !== undefined) for (const g of mpFiltre(camp)) {
+    const j = g.p.indexOf(id);
+    if (j < 0) continue;
+    ici.push(g);
+    if (j < g.mv.length) { const k = g.mv[j]; if (!par.has(k)) par.set(k, []); par.get(k).push(g); }
+  }
+  if (!ici.length) return "<section><h3>" + esc(titre) + '</h3><p class="vide">Cette position n\'est jamais arrivée dans tes parties importées' + (filtre ? " avec ces réglages" : "") + ".</p></section>";
+  const r0 = bilan(ici);
+  const lis = [...par].map(([k, gs]) => ({ k, r: bilan(gs), m: coupDe(pos, k, legal) })).filter((x) => x.m).sort((a, b) => b.r.n - a.r.n).slice(0, 8).map(({ k, r, m }) => {
+    const livre = !!enfant(n, m) || PARPOS.has(E.cle(E.jouer(pos, m)));
+    return '<li><button type="button" class="suite mc" data-tr="' + esc(k) + '"><span class="k">' + esc(numero(i) + E.fr(E.san(pos, m))) + '</span><span class="mc-n">' + pluriel(r.n, "partie", "parties") + (livre ? "" : ", hors théorie") + '</span><span class="mc-p">' + pcT(r.v, r.n) + "</span>" + barreHTML(r) + '<span class="c">' + esc(detailRes(r)) + "</span></button></li>";
+  }).join("");
+  return "<section><h3>" + esc(titre) + '</h3><p class="mp-ici">Position arrivée dans ' + pluriel(r0.n, "partie", "parties") + " : " + pcT(r0.v, r0.n) + " de victoires. Le pourcentage à droite de chaque coup = tes parties gagnées après ce coup.</p>" + (lis ? "<ul>" + lis + "</ul>" : '<p class="vide">Tes parties importées s\'arrêtent ici (seuls les 15 premiers coups sont gardés).</p>') + "</section>";
+}
+
+/* Page « Mes parties » : lier le pseudo, importer, bilan */
+const ligneStat = (nom, r, at) => "<li>" + (at ? '<button type="button" class="mp-row" ' + at + ">" : '<div class="mp-row">') + '<span class="mp-nom">' + esc(nom) + '</span><span class="mp-n">' + pluriel(r.n, "partie", "parties") + "</span>" + barreHTML(r) + '<span class="mp-p">' + pcT(r.v, r.n) + "</span>" + (at ? "</button>" : "</div>") + "</li>";
+function premiersHTML(gs, camp) {
+  const pos0 = E.depart(), lib = (pos, k, i) => { const m = coupDe(pos, k); return m ? numero(i) + E.fr(E.san(pos, m)) : "?"; };
+  const grouper = (xs, j) => { const r = new Map(); for (const g of xs) { if (g.mv.length <= j) continue; const k = g.mv[j]; if (!r.has(k)) r.set(k, []); r.get(k).push(g); } return [...r].sort((a, b) => b[1].length - a[1].length); };
+  let h = "";
+  const bl = gs.filter((g) => g.c === "w"), no = gs.filter((g) => g.c === "b");
+  if (camp !== "b" && bl.length) h += '<h3 class="m-s">Avec les Blancs : ton premier coup</h3><ul class="mp-rows">' + grouper(bl, 0).slice(0, 5).map(([k, ys]) => ligneStat(lib(pos0, k, 0), bilan(ys), 'data-a="mp-pos" data-c="w" data-mv="' + esc(k) + '"')).join("") + "</ul>";
+  if (camp !== "w" && no.length) {
+    h += '<h3 class="m-s">Avec les Noirs : ta réponse</h3>';
+    for (const [k0, ys] of grouper(no, 0).slice(0, 3)) {
+      const m0 = coupDe(pos0, k0);
+      if (!m0) continue;
+      const pos1 = E.jouer(pos0, m0);
+      h += '<p class="mp-contre">Contre ' + esc(lib(pos0, k0, 0)) + " (" + pluriel(ys.length, "partie", "parties") + ')</p><ul class="mp-rows">' + grouper(ys, 1).slice(0, 4).map(([k1, zs]) => ligneStat(lib(pos1, k1, 1), bilan(zs), 'data-a="mp-pos" data-c="b" data-mv="' + esc(k0 + "," + k1) + '"')).join("") + "</ul>";
+    }
+  }
+  return h;
+}
+/* L'ouverture d'une partie : la ligne du catalogue de la dernière position connue atteinte */
+function ligneDe(t) { for (let x = t; x && x !== RACINE; x = x.parent) if (x.lignes.length) return LIG[x.lignes[0]]; return null; }
+function ouverturesHTML(gs, camp) {
+  let h = "";
+  for (const c of camp ? [camp] : ["w", "b"]) {
+    const grp = new Map();
+    for (const g of gs) {
+      if (g.c !== c) continue;
+      const L = ligneDe(g.o), f = L ? L.f : -1;
+      if (!grp.has(f)) grp.set(f, { f, gs: [], v: new Map() });
+      const e = grp.get(f);
+      e.gs.push(g);
+      if (g.o) e.v.set(g.o, (e.v.get(g.o) || 0) + 1);
+    }
+    const es = [...grp.values()].sort((a, b) => b.gs.length - a.gs.length);
+    if (!es.length) continue;
+    const ligne = (e) => {
+      const r = bilan(e.gs), F = FAM[e.f], p = pc(r.v, r.n), top = [...e.v].sort((a, b) => b[1] - a[1])[0];
+      /* sous le nom : la position du catalogue la plus fréquente, avec son nom de variante s'il y en a un (« Version accélérée : 1.d4 d5 2.Ff4 ») */
+      let sous = "";
+      if (top && F) {
+        const t = top[0], L = ligneDe(t), ns = [];
+        for (let x = t; x && x !== RACINE; x = x.parent) ns.unshift(x);
+        let nm = L ? nomComplet(L) : "";
+        nm = nm.startsWith(F.fr + " : ") ? maj(nm.slice(F.fr.length + 3)) : "";
+        sous = (nm ? nm + " : " : "") + texteSuite(ns.slice(0, 12).map(frN), 0) + (ns.length > 12 ? "…" : "");
+      }
+      const tag = r.n >= 4 && p >= 60 ? '<span class="tag">Point fort</span>' : r.n >= 4 && p <= 35 ? '<span class="tag r">À travailler</span>' : "";
+      return '<li class="mp-o"><div class="mp-ot">' + (F ? '<a href="' + lienFam(F) + '">' + esc(F.fr) + "</a>" : "<span>Hors du catalogue</span>") + (sous ? '<span class="mp-os">Le plus souvent : ' + esc(sous) + "</span>" : "") + tag + '</div><span class="mp-n">' + pluriel(r.n, "partie", "parties") + "</span>" + barreHTML(r) + '<span class="mp-p">' + pcT(r.v, r.n) + "</span>" + (F ? '<button class="btn" type="button" data-a="mp-fam" data-f="' + e.f + '" data-c="' + c + '">Explorer</button>' : "<span></span>") + "</li>";
+    };
+    h += '<h3 class="m-s">' + (c === "w" ? "Tes ouvertures avec les Blancs" : "Tes ouvertures avec les Noirs") + '</h3><ul class="mp-ouv">' + es.slice(0, 10).map(ligne).join("") + "</ul>" + (es.length > 10 ? '<details class="rares"><summary>Les ' + (es.length - 10) + ' autres</summary><ul class="mp-ouv">' + es.slice(10).map(ligne).join("") + "</ul></details>" : "");
+  }
+  return h;
+}
+function moisHTML() {
+  const p = encodeURIComponent(MP.pseudo.toLowerCase()), d = new Date();
+  let h = "";
+  for (let j = 0; j < MP.mois; j++) {
+    const x = new Date(d.getFullYear(), d.getMonth() - j, 1), y = x.getFullYear(), m = String(x.getMonth() + 1).padStart(2, "0"), n = MP.g.filter((g) => g.d.startsWith(y + "-" + m)).length;
+    h += '<li><a href="https://api.chess.com/pub/player/' + p + "/games/" + y + "/" + m + '/pgn" target="_blank" rel="noopener">' + esc(x.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })) + (n ? "<small>" + pluriel(n, "partie importée", "parties importées") + "</small>" : "") + "</a></li>";
+  }
+  return h;
+}
+/* À la main : les liens mensuels de l'API publique (un fichier PGN par mois), le dépôt des fichiers, le texte collé */
+function manuelHTML() {
+  return '<p class="mp-et"><b>1.</b> Touche chaque mois où tu as joué : chess.com télécharge un fichier avec toutes tes parties de ce mois.</p><ul id="mp-mois" class="mp-mois">' + moisHTML() + '</ul><button class="lien" type="button" data-a="mp-plus">Mois plus anciens</button>'
+    + '<p class="mp-et"><b>2.</b> Dépose ici les fichiers téléchargés, tous d\'un coup.</p><label id="mp-depot" class="mp-depot"><input id="mp-fichiers" type="file" multiple><span>Choisir les fichiers</span><small>ou glisse-les ici</small></label>'
+    + '<details class="mp-coller"><summary>Ou colle le texte de tes parties (PGN)</summary><textarea id="mp-texte" rows="5" spellcheck="false" aria-label="Texte PGN"></textarea><button class="btn" type="button" data-a="mp-coller">Importer ce texte</button></details>';
+}
+/* Le propriétaire de l'appli envoie son lien à Claude ; les autres ajoutent leurs fichiers */
+function voieHTML() {
+  let h = "";
+  if (AUTONOME) {
+    if (!MP.pseudo) return "";
+    const quand = MP.rc ? new Date(MP.rc).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+    return '<div class="mp-claude"><p><b>Tes parties arrivent toutes seules depuis chess.com :</b> l\'appli va les chercher quand tu ouvres cette page (au plus une fois par heure), ou quand tu touches le bouton.</p><p>' + boutonRecup("btn prim") + (quand ? " Dernière mise à jour : le " + esc(quand) + "." : "") + "</p></div>"
+      + '<details class="mp-coller"><summary>Ou ajoute des fichiers à la main</summary>' + manuelHTML() + "</details>";
+  }
+  if (PROPRIO) {
+    const quand = MP.au ? new Date(MP.au).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "";
+    h += '<div class="mp-claude"><p><b>Sans rien télécharger :</b> envoie le lien de ton profil chess.com à Claude, dans la conversation où il a fait cette appli (par exemple « voici mon profil : chess.com/member/' + esc(MP.pseudo || "ton-pseudo") + " »). Il récupère toutes tes parties et elles arrivent ici toutes seules, au prochain chargement de l'appli.</p>"
+      + "<p>Pour tes nouvelles parties, dis-lui simplement « mets à jour mes parties ». " + (quand ? "Dernière mise à jour par Claude : le " + esc(quand) + "." : "") + "</p></div>";
+    if (MP.pseudo) h += '<details class="mp-coller"><summary>Ou ajoute des parties à la main</summary>' + manuelHTML() + "</details>";
+  } else if (MP.pseudo) h += manuelHTML();
+  return h;
+}
+function voieRendre() { const el = $("mp-voie"); if (el) el.innerHTML = voieHTML(); }
+function importHTML() {
+  const p = MP.pseudo;
+  let h = '<section id="mp-ajout" class="mp-imp"><h3 class="m-s">' + (MP.g.length ? "Ajouter tes nouvelles parties" : "Lier ton compte chess.com") + "</h3>";
+  h += '<form id="mp-form" class="mp-l"><label for="mp-pseudo">Le lien de ton profil chess.com, ou ton pseudo</label><span class="mp-li"><input id="mp-pseudo" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" value="' + esc(p) + '" placeholder="chess.com/member/ton-pseudo"><button class="btn' + (p ? "" : " prim") + '" type="submit">' + (p ? "Changer de compte" : "Lier") + "</button></span></form>";
+  h += '<div id="mp-voie">' + voieHTML() + "</div>";
+  h += '<p id="mp-msg" class="mp-msg" aria-live="polite">' + esc(MP.msg) + "</p>";
+  h += '<p class="petit">' + (AUTONOME ? "L'appli demande tes parties à l'API publique de chess.com (elle n'envoie que ton pseudo) ; les fichiers PGN de lichess marchent aussi. " : 'L\'appli ne peut pas aller elle-même sur chess.com : Claude bloque toute connexion d\'une page vers un autre site. ' + (PROPRIO ? "Claude, lui, peut lire tes parties sur l'API publique de chess.com. " : "Les liens viennent de l'API publique de chess.com ; les fichiers PGN de lichess marchent aussi. ")) + '<span id="mp-ou">' + esc(mpOu()) + "</span></p></section>";
+  return h;
+}
+function pageParties() {
+  V.c = "";
+  mpAuto();
+  fil([["Accueil", "#accueil"], ["Mes parties chess.com"]]);
+  let h = '<h2 class="m-h">Mes parties chess.com</h2><p class="m-intro">Ton bilan et ton pourcentage de victoires à chaque coup, calculés sur tes vraies parties.</p>';
+  if (!MP.g.length) { menu(h + importHTML()); return; }
+  if (!MP.idx) { menu(h + '<p class="vide mp-calc">Je compte tes ' + MP.g.length.toLocaleString("fr-FR") + " parties…</p>"); mpPret().then(() => { if (location.hash === "#parties" && V.vue === "menu" && !V.q.trim()) pageParties(); }); return; }
+  if (PREF.cadence && !MP.g.some((g) => g.t === PREF.cadence)) PREF.cadence = "";
+  const camp = PREF.mpcamp === "w" || PREF.mpcamp === "b" ? PREF.mpcamp : "", gs = mpFiltre(camp), r = bilan(gs);
+  const ds = MP.g.map((g) => g.d).filter(Boolean).sort(), cads = CADENCES.filter(([k]) => !k || MP.g.some((g) => g.t === k));
+  h += '<div class="mp-tete"><p><b>' + esc(MP.pseudo) + "</b> : " + pluriel(MP.g.length, "partie importée", "parties importées") + (ds.length ? ", du " + dateFr(ds[0]) + " au " + dateFr(ds[ds.length - 1]) : "") + '.</p>' + (AUTONOME ? boutonRecup("btn") : '<button class="btn" type="button" data-a="mp-ajout">Ajouter des parties</button>') + "</div>" + (AUTONOME ? '<p id="mp-etat" class="mp-msg">' + esc(MP.msg) + "</p>" : "");
+  h += '<div class="puces" role="group" aria-label="Couleur">' + [["", "Les deux couleurs"], ["w", "Avec les Blancs"], ["b", "Avec les Noirs"]].map(([k, t]) => '<button type="button" data-a="mp-camp" data-v="' + k + '" aria-pressed="' + (camp === k) + '">' + t + "</button>").join("") + "</div>";
+  if (cads.length > 2) h += '<div class="puces" role="group" aria-label="Cadence">' + cads.map(([k, t]) => '<button type="button" data-a="mp-cad" data-v="' + k + '" aria-pressed="' + (PREF.cadence === k) + '">' + t + "</button>").join("") + "</div>";
+  if (!r.n) h += '<p class="vide mp-calc">Aucune partie avec ces réglages.</p>';
+  else {
+    h += '<div class="mp-chiffres"><div class="mp-c v"><b>' + pcT(r.v, r.n) + "</b><span>de victoires</span><small>" + pluriel(r.v, "partie gagnée", "parties gagnées") + '</small></div><div class="mp-c n"><b>' + pcT(r.nl, r.n) + "</b><span>de nulles</span><small>" + pluriel(r.nl, "nulle", "nulles") + '</small></div><div class="mp-c d"><b>' + pcT(r.d, r.n) + "</b><span>de défaites</span><small>" + pluriel(r.d, "partie perdue", "parties perdues") + "</small></div></div>" + barreHTML(r, "mp-gros");
+    if (!camp) h += '<ul class="mp-rows mp-cps">' + ["w", "b"].map((c) => { const x = bilan(gs.filter((g) => g.c === c)); return x.n ? ligneStat(c === "w" ? "Avec les Blancs" : "Avec les Noirs", x) : ""; }).join("") + "</ul>";
+    h += '<h2 class="m-t">Coup par coup</h2><p class="m-intro">Touche un coup pour l\'ouvrir sur l\'échiquier, en mode Découvrir : à chaque position, tu vois ce que tu as joué et ton pourcentage de victoires après chaque coup.</p>' + premiersHTML(gs, camp);
+    h += '<h2 class="m-t">Tes ouvertures</h2><p class="m-intro">Le nom vient du catalogue de l\'appli : la dernière position connue de chaque partie. Touche un nom pour t\'entraîner sur cette ouverture.</p>' + ouverturesHTML(gs, camp);
+  }
+  h += importHTML();
+  h += '<p class="mp-del">' + (MP.effacer ? 'Effacer tes ' + pluriel(MP.g.length, "partie importée", "parties importées") + " de l'appli ? (Rien ne change sur chess.com.) " + '<button class="btn" type="button" data-a="mp-delier">Oui, effacer</button> <button class="lien" type="button" data-a="mp-garder">Non</button>' : '<button class="lien" type="button" data-a="mp-delier">Délier mon compte et effacer ces parties</button>') + "</p>";
+  menu(h);
+}
+/* Ouvrir une position de tes parties en mode Découvrir (sur une variante du catalogue qui y passe, pour les noms et la théorie) */
+function ligneSous(t) { const file = [t]; for (let j = 0; j < file.length && j < 4000; j++) { const x = file[j]; if (x.lignes.length) return x.lignes[0]; for (const y of x.fils.values()) file.push(y); } return -1; }
+function mpExplorer(c, ks) {
+  let pos = E.depart(), best = null;
+  const ms = [];
+  for (const k of ks) { const m = coupDe(pos, k); if (!m) break; ms.push(m); pos = E.jouer(pos, m); const x = PARPOS.get(E.cle(pos)); if (x) best = x; }
+  const k = best ? ligneSous(best) : -1;
+  ouvrir(k >= 0 ? k : ligneDefaut(), { mode: "decouvrir", camp: c, coups: ms, cur: ms.length, voir: true });
+}
+const mpCarte = () => {
+  if (!MP.g.length) return '<a class="reprendre mp" href="#parties"><span class="r-l">Nouveau</span><span class="r-n">Lie ton compte chess.com</span><span class="r-c">Ton bilan et ton pourcentage de victoires à chaque coup</span></a>';
+  const r = bilan(MP.g);
+  return '<a class="reprendre mp" href="#parties"><span class="r-l">Mes parties chess.com</span><span class="r-n">' + esc(MP.pseudo) + " : " + pluriel(r.n, "partie", "parties") + ", " + pcT(r.v, r.n) + ' de victoires</span><span class="r-c">Ton bilan et tes pourcentages coup par coup</span></a>';
+};
+
+/* Sous l'échiquier : les autres variantes de la même ouverture */
+function autresRendre() {
+  if (V.vue !== "jeu") return;
+  const L = LIG[S.k];
+  $("menu").innerHTML = !L || S.mode === "quiz" ? "" : '<h2 class="m-t">Les variantes : ' + esc(FAM[L.f].fr) + '</h2><p class="m-intro">Touche une variante pour la mettre sur l\'échiquier, ou <a class="lien" href="' + lienFam(FAM[L.f]) + '">reviens à la page de l\'ouverture</a>.</p>' + variantesHTML(FAM[L.f], false);
+}
+function menuMaj() { if (!PRET) return; if (V.vue === "jeu") autresRendre(); else if (V.q.trim()) pageRecherche(V.q); else route(); }
+function route() {
+  if (!PRET) return;
+  const h = location.hash;
+  let m;
+  if ((m = /^#o-([a-z0-9]+)$/.exec(h))) { const k = LIG.findIndex((L) => L.n && L.id === m[1]); if (k >= 0) { ouvrirJeu(k); return; } }
+  if ((m = /^#famille-([a-z0-9-]+)$/.exec(h))) { const f = FAM.find((x) => x.slug === m[1] && x.lignes.length); if (f) { pageFamille(f); return; } }
+  if ((m = /^#premier-([A-Za-z0-9]+)$/.exec(h)) && NOM_PREMIER[m[1]]) { pagePremier(m[1]); return; }
+  if (h === "#toutes") { pageToutes(); return; }
+  if (h === "#parties") { pageParties(); return; }
+  pageAccueil();
+}
+function ouvrirJeu(k) {
+  const att = V.attente && V.attente.k === k ? V.attente.o : null;
+  V.attente = null;
+  const deja = V.jeu && k === S.k && !att;
+  afficher("jeu");
+  if (deja) { ficheRendre(); autresRendre(); return; }
+  V.jeu = true;
+  choisirLigne(k, att || {});
+}
+/* Ouvrir une variante depuis le menu (révision, quiz) : l'adresse change, le bouton Retour ramène au menu */
+function ouvrir(k, o = {}) {
+  const L = LIG[k];
+  if (!L || !L.n) return;
+  if (V.vue === "jeu") { choisirLigne(k, o); return; }
+  V.attente = { k, o };
+  const h = "#o-" + L.id;
+  if (location.hash === h) route(); else location.hash = h;
+}
+/* Rangement des variantes d'une ouverture. Un système (Londres, Colle…) : par réponse des Noirs ; les autres : par nom (Najdorf, Dragon…) */
+/* Nom propre d'une variante de système (« Contre-gambit Steinitz », « Avec Fd3 », « Version accélérée »), vide pour une ligne sans nom */
+const nomSys = (L) => { if (L.vFr) return maj(L.vFr); const s = sousDe(L); return s.q && !s.q.includes(":") ? s.q : /accéléré/.test(s.fr) ? "Version accélérée" : ""; };
+/* Où les variantes d'un système se séparent (1.d4 puis 1…d5 ou 1…Cf6) : le groupe d'une variante = la réponse des Noirs */
+function divSys(f) {
+  if (f.div === undefined) { const cs = f.lignes.map((k) => noeudsDe(LIG[k])); let p = 0; while (cs[0][p] && cs.every((ns) => ns[p] === cs[0][p])) p++; f.div = p; }
+  return f.div;
+}
+const finSys = (f) => (divSys(f) % 2 ? divSys(f) : divSys(f) + 1);
+const cleSys = (f, ns) => (ns.length > finSys(f) ? ns[finSys(f)] : null);
+const libSys = (f, ns) => { const p = divSys(f), c = cleSys(f, ns); return c === null ? "Les premiers coups" : p % 2 ? "Contre " + numero(p) + frN(c) : texteSuite(ns.slice(p, finSys(f) + 1).map(frN), p); };
+const nomLigne = (L) => (FAM[L.f].sys ? nomSys(L) || libSys(FAM[L.f], noeudsDe(L)) : nomCourt(L));
+function systemeHTML(f) {
+  const grp = new Map();
+  for (const k of f.lignes) { const x = { L: LIG[k], ns: noeudsDe(LIG[k]) }, c = cleSys(f, x.ns); if (!grp.has(c)) grp.set(c, []); grp.get(c).push(x); }
+  const san = (x) => x.ns.map((n) => n.san);
+  const avant = (a, b) => { const u = san(a), v = san(b); for (let j = 0; j < Math.min(u.length, v.length); j++) if (u[j] !== v[j]) return u[j] < v[j] ? -1 : 1; return u.length - v.length; };
+  return [...grp].sort((a, b) => (a[0] === null) - (b[0] === null) || b[1].length - a[1].length).map(([c, xs]) =>
+    '<section class="grp"><h3 class="m-s">' + esc(libSys(f, xs[0].ns)) + ' <span class="nbv">' + xs.length + '</span></h3><ul class="vars">' + xs.sort(avant).map((x) => "<li>" + ligneBtn(x.L, nomSys(x.L), true) + "</li>").join("") + "</ul></section>").join("");
+}
+
+const DESC = {
+  brillant: "un sacrifice de pièce qui marche : c'est le meilleur coup (ou presque) et tu n'es pas moins bien après.",
+  tresbon: "le seul bon coup : tous les autres perdaient beaucoup.",
+  meilleur: "le coup que l'ordinateur préfère.",
+  excellent: "presque aussi fort que le meilleur (moins de 2 points de chances de gain perdus sur 100).",
+  bon: "un coup correct (moins de 5 points perdus).",
+  livre: "un coup de la théorie : il fait partie d'une ouverture connue.",
+  imprecision: "on perd un peu (5 à 10 points de chances de gain).",
+  erreur: "on perd beaucoup (10 à 20 points).",
+  gaffe: "plus de 20 points perdus : souvent une pièce laissée en prise.",
+};
+$("leg").innerHTML = ORDRE.map((c) => "<li>" + pastille(c) + "<span><b>" + CAT[c][0] + (CAT[c][1] ? " (" + CAT[c][1] + ")" : "") + "</b> : " + DESC[c] + "</span></li>").join("");
+
+/* Échiquier : clic-clic ou glisser */
+let drag = null;
+function peutJouer() {
+  if (!PRET || S.k < 0) return false;
+  if (S.mode === "decouvrir") return true;
+  if (S.mode === "jouer") return !J.fini && !J.attente && aMoiJ();
+  if (S.mode === "apprendre" || S.mode === "reviser") return !T.fini && !T.attente && T.i < T.recs.length && joueurT(T.i);
+  return false;
+}
+function caseSous(ev) {
+  const r = casesEl.getBoundingClientRect(), x = Math.floor(((ev.clientX - r.left) / r.width) * 8), y = Math.floor(((ev.clientY - r.top) / r.height) * 8);
+  if (x < 0 || x > 7 || y < 0 || y > 7) return -1;
+  return B.flip ? y * 8 + 7 - x : (7 - y) * 8 + x;
+}
+function essayer(de, a, glisse) {
+  const m = B.cibles.get(a);
+  lacher();
+  if (!m) return;
+  if (S.mode === "decouvrir") dJouer(m, glisse); else if (S.mode === "jouer") jAjouter(m, glisse, "moi"); else tEssai(m, glisse);
+}
+plateau.addEventListener("pointerdown", (ev) => {
+  if (ev.button > 0 || !peutJouer()) return;
+  const s = caseSous(ev);
+  if (s < 0) return;
+  if (B.sel >= 0 && B.cibles.has(s)) { essayer(B.sel, s, false); return; }
+  const p = B.pos.b[s];
+  if (p && (p === p.toUpperCase()) === (B.pos.trait === "w")) {
+    const deja = B.sel === s;
+    choisir(s);
+    drag = { s, x: ev.clientX, y: ev.clientY, el: B.els[s], bouge: false, deja };
+    try { plateau.setPointerCapture(ev.pointerId); } catch (e) {}
+    ev.preventDefault();
+  } else lacher();
+});
+plateau.addEventListener("pointermove", (ev) => {
+  if (!drag || !drag.el) return;
+  if (!drag.bouge && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 6) return;
+  drag.bouge = true;
+  drag.el.classList.add("drag");
+  const r = casesEl.getBoundingClientRect(), t = r.width / 8;
+  drag.el.style.transform = "translate(" + (ev.clientX - r.left - t / 2) + "px," + (ev.clientY - r.top - t / 2) + "px)";
+});
+plateau.addEventListener("pointerup", (ev) => {
+  const d = drag;
+  drag = null;
+  if (!d || !d.el) return;
+  if (!d.bouge) { if (d.deja) lacher(); return; }
+  d.el.classList.remove("drag");
+  const s = caseSous(ev);
+  if (s >= 0 && s !== d.s && B.cibles.has(s)) essayer(d.s, s, true); else placer(d.el, d.s);
+});
+plateau.addEventListener("pointercancel", () => { if (drag && drag.el) { drag.el.classList.remove("drag"); placer(drag.el, drag.s); } drag = null; });
+
+/* Boutons */
+const ACTIONS = {
+  "quiz-pop": () => { PREF.portee = "populaires"; prefs(); const k = LIG.findIndex((L) => L.n && L.id === PREF.id); ouvrir(k >= 0 ? k : ligneDefaut(), { mode: "quiz" }); },
+  "quiz-famille": (b) => { const f = FAM[Number(b.dataset.f)]; if (!f || !f.lignes.length) return; PREF.portee = "famille"; prefs(); ouvrir(principale(f), { mode: "quiz" }); },
+  fav: () => { const L = LIG[S.k]; if (!L) return; prog.fav[L.id] = { v: estFav(L.id) ? 0 : 1, t: Date.now() }; enregistrer(); ficheRendre(); menuMaj(); },
+  revision: () => { const d = dues(); if (d.length) ouvrir(d[0].k, { mode: "reviser", camp: prog.lignes[d[0].id].c, revue: true, voir: true }); },
+  ecouter: () => dire(coachTxt, true),
+  flip: () => { S.retourne = !S.retourne; montrer(B.pos, orient(), B.dernier); rendreMode(); },
+  "d-debut": () => dAller(0), "d-prec": () => dAller(D.cur - 1), "d-suiv": () => dAller(D.cur + 1), "d-fin": () => dAller(D.coups.length),
+  "d-ligne": () => dLancer(dEcart()),
+  "d-moteur": () => { PREF.moteur = !PREF.moteur; prefs(); reglagesRendre(); dRendre(); },
+  "t-indice": () => { const c = T.recs[T.i]; if (!c) return; B.indice = c.m.de; T.aide = true; marquer(); },
+  "t-voir": () => { T.montre = true; T.aide = true; tRendre(); dire(coachTxt); },
+  "t-explorer": () => {
+    const e = T.essai;
+    if (!e) return;
+    const avant = T.recs.slice(0, T.i);
+    S.mode = "decouvrir"; PREF.mode = S.mode; prefs(); taire(); T.jeton++;
+    reglagesRendre(); ficheRendre();
+    D.coups = avant.concat([e]); D.cur = D.coups.length;
+    montrer(dPos(), orient(), e.m);
+    jugerCoup(e, () => { if (S.mode === "decouvrir" && D.coups.includes(e)) dRendre(); });
+    dRendre();
+  },
+  "t-reviser": () => changerMode("reviser"), "t-jouer": () => changerMode("jouer"), "t-suivante": () => suivante(), "t-recommencer": () => tLancer(),
+  "j-conseil": () => jConseil(), "j-ordi": () => jOrdi(), "j-annuler": () => jAnnuler(), "j-rejouer": () => jLancer(),
+  "j-abandon": () => { J.jeton++; J.attente = false; J.fini = true; J.res = { k: S.camp === "w" ? "b" : "w", r: "abandon" }; jRendre(); },
+  "q-suivante": () => qNouvelle(), "q-voir": () => { if (Q.cible >= 0) choisirLigne(Q.cible, { mode: "decouvrir", voir: true }); },
+  "mp-camp": (b) => { PREF.mpcamp = ["w", "b"].includes(b.dataset.v) ? b.dataset.v : ""; prefs(); pageParties(); },
+  "mp-cad": (b) => { PREF.cadence = NOM_CAD[b.dataset.v] ? b.dataset.v : ""; prefs(); pageParties(); },
+  "mp-plus": () => { MP.mois += 12; const el = $("mp-mois"); if (el) el.innerHTML = moisHTML(); },
+  "mp-coller": () => { const t = $("mp-texte"); if (t && t.value.trim()) mpImporter([{ nom: "texte", txt: t.value }]); else mpMsg("Colle d'abord le texte PGN de tes parties."); },
+  "mp-pos": (b) => mpExplorer(b.dataset.c === "b" ? "b" : "w", (b.dataset.mv || "").split(",").filter(Boolean)),
+  "mp-fam": (b) => { const f = FAM[Number(b.dataset.f)]; if (f && f.lignes.length) ouvrir(principale(f), { mode: "decouvrir", camp: b.dataset.c === "b" ? "b" : "w", cur: 0, voir: true }); },
+  "mp-ajout": () => { const el = $("mp-ajout"); if (el) el.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" }); },
+  "mp-delier": () => {
+    if (!MP.effacer) { MP.effacer = true; pageParties(); return; }
+    MP.pseudo = ""; MP.g = []; MP.mf = []; MP.rc = 0; MP.maj = Date.now(); MP.idx = false; MP.effacer = false; MP.msg = "Compte délié : tes parties importées sont effacées de l'appli.";
+    POSN.clear(); mpSauver(); pageParties();
+  },
+  "mp-garder": () => { MP.effacer = false; pageParties(); },
+  "mp-recup": () => mpRecuperer(),
+};
+document.addEventListener("submit", (ev) => {
+  if (!ev.target || ev.target.id !== "mp-form") return;
+  ev.preventDefault();
+  const brut = ($("mp-pseudo").value || "").trim(), v = pseudoDuLien(brut);
+  if (!v) { mpMsg(/chess\.com/i.test(brut) ? "Je ne trouve pas ton pseudo dans ce lien : colle le lien de ton profil (chess.com/member/ton-pseudo) ou juste ton pseudo." : "Ce pseudo n'a pas l'air bon : lettres, chiffres, - et _ seulement."); return; }
+  const meme = !!MP.pseudo && norm(MP.pseudo) === norm(v);
+  if (MP.pseudo && !meme && MP.g.length) { MP.g = []; MP.idx = false; MP.msg = "Nouveau compte : les parties de l'ancien ont été retirées." + (PROPRIO ? " Envoie le lien de ce profil à Claude pour récupérer ses parties." : AUTONOME ? " Je récupère celles de ce compte…" : ""); }
+  else if (meme && MP.g.length) MP.msg = "C'est déjà ton compte lié." + (PROPRIO ? " Pour tes nouvelles parties, dis à Claude « mets à jour mes parties »." : AUTONOME ? " Je regarde s'il y a de nouvelles parties…" : "");
+  else MP.msg = PROPRIO ? "Compte lié. Envoie maintenant le lien de ton profil à Claude : il récupère tes parties et les range ici." : AUTONOME ? "Compte lié : je récupère tes parties sur chess.com…" : "Compte lié. Télécharge maintenant tes mois de parties, puis dépose les fichiers.";
+  if (!meme) { MP.pseudo = v; MP.maj = Date.now(); MP.mf = []; MP.rc = 0; mpSauver(); }
+  if (AUTONOME) { MP.essai = Date.now(); pageParties(); mpRecuperer(); return; }
+  pageParties();
+  const el = $(PROPRIO ? "mp-voie" : "mp-mois"); if (el) el.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" });
+});
+document.addEventListener("change", (ev) => { const t = ev.target; if (t && t.id === "mp-fichiers" && t.files && t.files.length) mpFichiers([...t.files]); });
+document.addEventListener("dragover", (ev) => { if (ev.target.closest && ev.target.closest("#mp-depot")) { ev.preventDefault(); ev.target.closest("#mp-depot").classList.add("sur"); } });
+document.addEventListener("dragleave", (ev) => { const z = ev.target.closest && ev.target.closest("#mp-depot"); if (z) z.classList.remove("sur"); });
+document.addEventListener("drop", (ev) => { const z = ev.target.closest && ev.target.closest("#mp-depot"); if (!z) return; ev.preventDefault(); z.classList.remove("sur"); if (ev.dataTransfer && ev.dataTransfer.files.length) mpFichiers([...ev.dataTransfer.files]); });
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (b.id === "voix") { PREF.voix = !PREF.voix; prefs(); voixUI(); if (PREF.voix) dire(coachTxt); else taire(); }
+  else if (b.id === "sons") { PREF.sons = !PREF.sons; prefs(); sonsUI(); if (PREF.sons) son("coup"); }
+  else if (d.mode) changerMode(d.mode);
+  else if (d.camp) changerCamp(d.camp);
+  else if (d.niv) { PREF.niveau = d.niv; prefs(); reglagesRendre(); if (S.mode === "jouer") jRendre(); }
+  else if (d.portee) { PREF.portee = d.portee; prefs(); reglagesRendre(); ficheRendre(); qNouvelle(); }
+  else if (d.i !== undefined) dAller(Number(d.i) + 1);
+  else if (d.coup !== undefined) { const n = dNoeud(), x = n && n.fils.get(d.coup); if (x) dJouer(x.m, false); }
+  else if (d.tr !== undefined) { const [de, a, p] = d.tr.split("-"), m = E.legaux(dPos()).find((x) => x.de === Number(de) && x.a === Number(a) && (x.promo || "") === p); if (m) dJouer(m, false); }
+  else if (d.opt !== undefined) { const a = anaPret(dPos()), o = a && a.opts[Number(d.opt)]; if (o) dJouer(o.m, false); }
+  else if (d.rep !== undefined) qRepondre(Number(d.rep));
+  else if (d.a && ACTIONS[d.a]) ACTIONS[d.a](b);
+});
+let minuteur = null;
+$("q").addEventListener("input", () => { clearTimeout(minuteur); minuteur = setTimeout(() => { V.q = $("q").value; if (!PRET) return; if (V.q.trim()) pageRecherche(V.q); else route(); }, 160); });
+document.addEventListener("keydown", (ev) => {
+  if (S.mode !== "decouvrir" || V.vue !== "jeu" || !PRET || ev.altKey || ev.ctrlKey || ev.metaKey || (ev.target.closest && ev.target.closest("input, textarea, select"))) return;
+  if (ev.key === "ArrowLeft") { dAller(D.cur - 1); ev.preventDefault(); }
+  else if (ev.key === "ArrowRight") { dAller(D.cur + 1); ev.preventDefault(); }
+});
+window.addEventListener("hashchange", () => { if (!PRET) return; V.q = ""; $("q").value = ""; route(); window.scrollTo(0, 0); });
+if (peutParler) { choisirVoix(); try { speechSynthesis.addEventListener("voiceschanged", choisirVoix); } catch (e) {} }
+
+/* Sauvegarde sur le compte Claude (base de l'artifact), sinon dans le navigateur */
+async function brancher() {
+  const c = window.claude;
+  if (!c || typeof c.use !== "function") return;
+  try {
+    const db = await c.use("db");
+    if (!db) return;
+    const user = await c.use("user");
+    if (!user || typeof user.id !== "function") return;
+    const id = await user.id();
+    if (!id) return;
+    const ref = db.doc("data/users/" + id + "/progres");
+    let minut;
+    const snap = await Promise.race([ref.get(), new Promise((_, non) => { minut = setTimeout(() => non(new Error("délai")), 10000); })]);
+    clearTimeout(minut);
+    const existe = snap && (typeof snap.exists === "function" ? snap.exists() : snap.exists);
+    const distant = existe ? propre(snap.data() || {}) : { lignes: {}, fav: {} }, avant = JSON.stringify(prog);
+    prog = fusion(prog, distant);
+    compte = ref;
+    try { localStorage.setItem(CLE, JSON.stringify(prog)); } catch (e) {}
+    if (JSON.stringify(distant) !== JSON.stringify(prog)) envoyer();
+    if (JSON.stringify(prog) !== avant) { menuMaj(); ctaRendre(); ficheRendre(); }
+    /* Mes parties : document privé à part ; le plus récent des deux (compte ou navigateur) gagne */
+    try {
+      const pref = db.doc("data/users/" + id + "/parties");
+      let mt;
+      const ps = await Promise.race([pref.get(), new Promise((_, non) => { mt = setTimeout(() => non(new Error("délai")), 10000); })]);
+      clearTimeout(mt);
+      const ok = ps && (typeof ps.exists === "function" ? ps.exists() : ps.exists), dist = ok ? mpLire(ps.data() || {}) : null;
+      mpRef = pref;
+      if (dist && dist.maj > MP.maj) {
+        mpPrendre(dist);
+        mpLocal();
+        if (V.vue === "jeu") { if (S.mode === "decouvrir") dRendre(); } else menuMaj();
+      } else if (MP.maj && (!dist || dist.maj < MP.maj)) mpSauver();
+      const el = $("mp-ou"); if (el) el.textContent = mpOu();
+    } catch (e) {}
+    /* Le propriétaire voit « envoie ton lien à Claude » ; puis les parties que Claude a publiées pour cette personne */
+    try { PROPRIO = !!(await user.isOwner()); } catch (e) {}
+    if (PROPRIO) { if (location.hash === "#parties" && V.vue === "menu" && !V.q.trim() && document.activeElement?.id !== "mp-pseudo") pageParties(); else voieRendre(); }
+    await mpClaude(id);
+  } catch (e) { compte = null; }
+  sauve();
+}
+
+/* Chargement : les deux fichiers de données, avec les octets reçus */
+async function lireJson(url, quoi) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + " : " + r.status);
+  if (!r.body || !r.body.getReader) return r.json();
+  const lec = r.body.getReader(), morceaux = [], total = Number(r.headers.get("content-length")) || 0;
+  let recu = 0;
+  for (;;) {
+    const { done, value } = await lec.read();
+    if (done) break;
+    morceaux.push(value); recu += value.length;
+    if (quoi) $("resume").textContent = "Chargement du catalogue : " + Math.round(recu / 1024) + " Ko" + (total >= recu ? " sur " + Math.round(total / 1024) + " Ko" : " reçus") + "…";
+  }
+  const tout = new Uint8Array(recu);
+  let o = 0;
+  for (const m of morceaux) { tout.set(m, o); o += m.length; }
+  return JSON.parse(new TextDecoder().decode(tout));
+}
+window.claude?.hot?.snapshot?.(() => ({ h: location.hash, id: S.k >= 0 && LIG[S.k] ? LIG[S.k].id : "", mode: S.mode, camp: S.camp, q: V.q, cur: D.cur }));
+async function start(d) {
+  d = d || {};
+  if (MODES.includes(d.mode)) S.mode = d.mode;
+  if (CAMPS.includes(d.camp)) S.camp = d.camp;
+  if (typeof d.q === "string") V.q = d.q.slice(0, 80);
+  if (!location.hash && typeof d.h === "string" && /^#[A-Za-z0-9-]+$/.test(d.h)) { try { history.replaceState(null, "", d.h); } catch (e) {} }
+  construire(); montrer(E.depart(), false, null); reglagesRendre(); voixUI(); sonsUI(); sauve(); afficher("menu");
+  try {
+    const [fam, cat] = await Promise.all([lireJson("familles.json", false), lireJson("catalogue.json", true)]);
+    $("resume").textContent = "Préparation de l'arbre des variantes…";
+    await attendre(16);
+    preparer(fam, cat);
+    classer();
+  } catch (e) {
+    $("resume").textContent = "Le catalogue n'a pas pu être chargé : recharge la page.";
+    $("menu").innerHTML = '<p class="vide">Le catalogue n\'a pas pu être chargé.</p>';
+    return;
+  }
+  PRET = true;
+  const nl = LIG.filter((L) => L.n).length, nf = FAM.filter((f) => f.lignes.length).length;
+  $("resume").textContent = nl.toLocaleString("fr-FR") + " variantes dans " + nf + " ouvertures : choisis un premier coup, puis une ouverture et une de ses variantes.";
+  const h = (location.hash.match(/^#o-([a-z0-9]+)$/) || [])[1];
+  if (h && h === d.id) { const k = LIG.findIndex((L) => L.n && L.id === h); if (k >= 0) V.attente = { k, o: { camp: CAMPS.includes(d.camp) ? d.camp : undefined, mode: S.mode === "quiz" ? "quiz" : undefined, cur: S.mode === "decouvrir" && Number.isInteger(d.cur) ? d.cur : undefined } }; }
+  $("q").value = V.q;
+  ctaRendre();
+  if (V.q.trim()) pageRecherche(V.q); else route();
+  brancher();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script src="installer.js"></script>
+</body>
+</html>
